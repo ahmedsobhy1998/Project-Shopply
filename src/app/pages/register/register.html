@@ -1,0 +1,124 @@
+<div class="register-container">
+    <div class="register-card">
+        <div class="card-header">
+            <h2>Create Account</h2>
+            <p class="subtitle">Join Shopply for exclusive deals</p>
+        </div>
+
+        <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="register-form">
+            <!-- Name Field -->
+            <div class="form-group">
+                <label for="name" class="form-label">Full Name</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-user input-icon"></i>
+                    <input type="text" id="name" formControlName="name" class="form-input" placeholder="John Doe"
+                        autocomplete="name" />
+                </div>
+                @if (registerForm.get('name')?.invalid && registerForm.get('name')?.touched) {
+                <span class="error-message">Name is required</span>
+                }
+            </div>
+
+            <!-- Email Field -->
+            <div class="form-group">
+                <label for="email" class="form-label">Email Address</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-envelope input-icon"></i>
+                    <input type="email" id="email" formControlName="email" class="form-input"
+                        placeholder="you@example.com" autocomplete="email" />
+                </div>
+                @if (registerForm.get('email')?.invalid && registerForm.get('email')?.touched) {
+                <span class="error-message">Valid email is required</span>
+                }
+            </div>
+
+            <!-- Phone Number Field -->
+            <div class="form-group">
+                <label for="phone" class="form-label">Phone Number</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-phone input-icon"></i>
+                    <input type="tel" id="phone" formControlName="phone" class="form-input"
+                        placeholder="+20 123 456 7890" autocomplete="tel" />
+                </div>
+                @if (registerForm.get('phone')?.invalid && registerForm.get('phone')?.touched) {
+                <span class="error-message">Valid phone number is required</span>
+                }
+            </div>
+
+            <!-- Password Field -->
+            <div class="form-group">
+                <label for="password" class="form-label">Password</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-lock input-icon"></i>
+                    <input [type]="showPassword ? 'text' : 'password'" id="password" formControlName="password"
+                        class="form-input" placeholder="••••••••" autocomplete="new-password" />
+                    <button type="button" class="toggle-password" (click)="showPassword = !showPassword"
+                        aria-label="Toggle password visibility">
+                        <i class="fas" [class.fa-eye]="!showPassword" [class.fa-eye-slash]="showPassword"></i>
+                    </button>
+                </div>
+                @if (registerForm.get('password')?.invalid && registerForm.get('password')?.touched) {
+                <span class="error-message">Password must be at least 8 characters</span>
+                }
+            </div>
+
+            <!-- Re-type Password Field -->
+            <div class="form-group">
+                <label for="confirmPassword" class="form-label">Confirm Password</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-lock input-icon"></i>
+                    <input [type]="showConfirmPassword ? 'text' : 'password'" id="confirmPassword"
+                        formControlName="rePassword" class="form-input" placeholder="••••••••"
+                        autocomplete="new-password" />
+                    <button type="button" class="toggle-password" (click)="showConfirmPassword = !showConfirmPassword"
+                        aria-label="Toggle password visibility">
+                        <i class="fas" [class.fa-eye]="!showConfirmPassword"
+                            [class.fa-eye-slash]="showConfirmPassword"></i>
+                    </button>
+                </div>
+                @if (registerForm.hasError('mismatch') && registerForm.get('rePassword')?.touched) {
+                <span class="error-message">Passwords do not match</span>
+                }
+            </div>
+
+            <!-- Terms and Conditions -->
+            <div class="terms-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" formControlName="acceptTerms" />
+                    <span class="checkmark"></span>
+                    <span class="terms-text">
+                        I agree to the <a routerLink="/terms" class="terms-link">Terms of Service</a> and
+                        <a routerLink="/privacy" class="terms-link">Privacy Policy</a>
+                    </span>
+                </label>
+                @if (registerForm.get('acceptTerms')?.invalid && registerForm.get('acceptTerms')?.touched) {
+                <span class="error-message">You must accept the terms</span>
+                }
+            </div>
+
+            @if (apiErrorMessage) {
+            <div class="api-error-message">
+                {{ apiErrorMessage }}
+            </div>
+            }
+
+            <!-- Submit Button -->
+            <button type="submit" class="submit-btn" [disabled]="registerForm.invalid || isLoading">
+                @if (!isLoading) {
+                <span>Create Account</span>
+                <i class="fas fa-arrow-right"></i>
+                } @else {
+                <i class="fas fa-spinner fa-spin"></i>
+                <span>Creating account...</span>
+                }
+            </button>
+
+            <!-- Login Link -->
+            <p class="login-prompt">
+                Already have an account?
+                <a routerLink="/login" class="login-link">Sign in</a>
+            </p>
+
+        </form>
+    </div>
+</div>

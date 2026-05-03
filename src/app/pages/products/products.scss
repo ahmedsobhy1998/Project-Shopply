@@ -1,0 +1,266 @@
+// ── Tokens ────────────────────────────────────────────────
+$blue: #3b82f6;
+$blue-dark: #2563eb;
+$blue-dim: rgba(59, 130, 246, 0.12);
+$blue-glow: rgba(59, 130, 246, 0.25);
+$dark-bg: #0f1117;
+$surface: #161b27;
+$surface-2: #1c2333;
+$border: rgba(255, 255, 255, 0.07);
+$border-hover: rgba(59, 130, 246, 0.45);
+$gold: #fbbf24;
+$white: #ffffff;
+$muted: #6b7280;
+$muted-light: #9ca3af;
+$primary-blue: #3b82f6;
+$dark-bg: #0f1117;
+$dark-card-bg: #1a1e26;
+$text-white: #ffffff;
+$text-muted: #9ca3af;
+$text-light: #e5e7eb;
+$border-color: rgba(255, 255, 255, 0.08);
+$shadow-card: 0 8px 20px rgba(0, 0, 0, 0.2);
+$shadow-hover: 0 20px 30px -8px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba($primary-blue, 0.3);
+$transition-smooth: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+// ── Section header ────────────────────────────────────────
+.section-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+
+  h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: $primary-blue;
+    margin-bottom: 0.75rem;
+    position: relative;
+    display: inline-block;
+    letter-spacing: -0.02em;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: $primary-blue;
+      border-radius: 4px;
+      opacity: 0.8;
+    }
+  }
+
+  p {
+    color: $text-muted;
+    font-size: 1.1rem;
+    font-weight: 400;
+    margin-top: 0.5rem;
+  }
+}
+
+// ── Grid ─────────────────────────────────────────────────
+.product-grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 1.5rem;
+  padding: 0.5rem 1rem 2rem;
+}
+
+// ── Card shell ───────────────────────────────────────────
+:host ::ng-deep .modern-card {
+  cursor: pointer;
+
+  .p-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: $surface;
+    border: 1px solid $border;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1),
+      border-color 0.3s ease,
+      box-shadow 0.4s ease;
+    will-change: transform;
+
+    &:hover {
+      transform: translateY(-8px);
+      border-color: $border-hover;
+      box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.6),
+        0 0 0 1px rgba(59, 130, 246, 0.15);
+
+      .product-image {
+        transform: scale(1.06);
+      }
+
+      .product-title {
+        color: lighten($blue, 8%);
+      }
+
+      .cart-btn {
+        background: $blue-dark !important;
+      }
+    }
+  }
+
+  .p-card-body {
+    flex-grow: 1;
+    padding: 1.1rem 1.1rem 0.5rem;
+  }
+
+  .p-card-footer {
+    padding: 0 1.1rem 1.1rem;
+  }
+
+  .p-card-content {
+    padding: 0;
+  }
+}
+
+// ── Image area ───────────────────────────────────────────
+.card-header-wrapper {
+  position: relative;
+  background: $surface-2;
+  overflow: hidden;
+
+  .product-image {
+    width: 100%;
+    height: 210px;
+    object-fit: contain;
+    padding: 1.25rem;
+    display: block;
+    transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  // Thin blue line at bottom of image area
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, $blue, transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  &:hover::after {
+    opacity: 1;
+  }
+}
+
+// ── Floating badges ──────────────────────────────────────
+.card-badges {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+}
+
+.category-badge {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: $blue;
+  background: rgba(15, 17, 23, 0.82);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  padding: 3px 10px;
+  border-radius: 20px;
+  backdrop-filter: blur(6px);
+}
+
+// ── Wishlist ─────────────────────────────────────────────
+.wishlist-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 34px !important;
+  height: 34px !important;
+  background: rgba(15, 17, 23, 0.75) !important;
+  color: #ef4444 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  transition: all 0.25s ease !important;
+  backdrop-filter: blur(6px);
+
+  &:hover {
+    background: #ef4444 !important;
+    color: $white !important;
+    transform: scale(1.12);
+    border-color: #ef4444 !important;
+  }
+}
+
+// ── Product text ─────────────────────────────────────────
+.product-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: $muted-light;
+  line-height: 1.45;
+  min-height: 2.75rem;
+  margin: 0 0 0.75rem;
+  transition: color 0.3s ease;
+}
+
+// ── Price + rating row ───────────────────────────────────
+.product-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.6rem;
+  border-top: 1px solid $border;
+}
+
+.product-price {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: $white;
+  letter-spacing: -0.3px;
+}
+
+.rating-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(251, 191, 36, 0.1);
+  border: 1px solid rgba(251, 191, 36, 0.25);
+  padding: 4px 10px;
+  border-radius: 20px;
+  color: $gold;
+  font-size: 0.8rem;
+  font-weight: 700;
+
+  i {
+    font-size: 0.7rem;
+  }
+}
+
+// ── Cart button ──────────────────────────────────────────
+.cart-btn {
+  width: 100% !important;
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+  font-size: 0.88rem !important;
+  background: $blue !important;
+  border: none !important;
+  padding: 0.65rem !important;
+  transition: background 0.25s ease,
+    transform 0.15s ease,
+    box-shadow 0.25s ease !important;
+  letter-spacing: 0.2px;
+
+  .p-button-icon {
+    transition: transform 0.25s ease;
+  }
+
+  &:hover .p-button-icon {
+    transform: translateX(3px);
+  }
+
+  &:active {
+    transform: scale(0.96) !important;
+    background: darken($blue, 12%) !important;
+  }
+}

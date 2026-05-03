@@ -1,0 +1,252 @@
+// Copy exactly the same color variables as the navbar
+$primary-color: #3b82f6;
+$dark-bg-start: #0a0c10;
+$dark-bg-end: #0f1117;
+$text-light: #e5e7eb;
+$text-muted: #9ca3af;
+$text-darker: #cbd5e1;
+$transition-base: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+$shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+
+.success-container {
+  min-height: calc(100vh - 72px); // account for navbar spacer
+  background: linear-gradient(135deg, $dark-bg-start 0%, $dark-bg-end 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.success-card {
+  max-width: 550px;
+  width: 100%;
+  background: rgba(15, 17, 23, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 28px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  box-shadow: $shadow-lg;
+  transition: $transition-base;
+
+  &:hover {
+    border-color: rgba(59, 130, 246, 0.3);
+    box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.3);
+  }
+}
+
+// Animated checkmark icon
+.icon-wrapper {
+  margin-bottom: 1.8rem;
+}
+
+.checkmark-circle {
+  width: 80px;
+  height: 80px;
+  background: $primary-color;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  color: white;
+  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
+  animation: popIn 0.5s cubic-bezier(0.34, 1.2, 0.64, 1) forwards;
+}
+
+@keyframes popIn {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  80% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.success-title {
+  font-size: 2rem;
+  font-weight: 700;
+  background: linear-gradient(120deg, #ffffff, #a5b4fc);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.3px;
+}
+
+.success-message {
+  color: $text-muted;
+  font-size: 1rem;
+  line-height: 1.5;
+  margin-bottom: 2rem;
+}
+
+// Order summary card (similar to dropdown menu style)
+.order-summary {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 2rem;
+  text-align: left;
+
+  .order-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    .order-label {
+      color: $text-muted;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    .order-value {
+      color: $text-light;
+      font-weight: 600;
+      font-size: 0.95rem;
+      word-break: break-word;
+      text-align: right;
+    }
+  }
+}
+
+// Buttons matching navbar action buttons style
+.action-group {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 40px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: $transition-base;
+    cursor: pointer;
+
+    i {
+      font-size: 0.9rem;
+      transition: transform 0.2s;
+    }
+  }
+
+  .btn-primary {
+    background: $primary-color;
+    color: white;
+    border: none;
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+
+    &:hover {
+      background: darken($primary-color, 5%);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(59, 130, 246, 0.4);
+
+      i {
+        transform: translateX(3px);
+      }
+    }
+  }
+
+  .btn-outline {
+    background: transparent;
+    border: 1.5px solid rgba(255, 255, 255, 0.2);
+    color: $text-darker;
+
+    &:hover {
+      border-color: $primary-color;
+      background: rgba(59, 130, 246, 0.1);
+      color: white;
+      transform: translateY(-1px);
+
+      i {
+        transform: translateX(-3px);
+      }
+    }
+  }
+}
+
+.help-link {
+  font-size: 0.85rem;
+  color: $text-muted;
+
+  a {
+    color: $primary-color;
+    text-decoration: none;
+    font-weight: 500;
+    transition: $transition-base;
+
+    &:hover {
+      text-decoration: underline;
+      color: lighten($primary-color, 10%);
+    }
+  }
+}
+
+// Responsive adjustments (same breakpoints as navbar)
+@media (max-width: 768px) {
+  .success-container {
+    padding: 1rem;
+  }
+
+  .success-card {
+    padding: 1.8rem 1.5rem;
+  }
+
+  .success-title {
+    font-size: 1.6rem;
+  }
+
+  .order-summary {
+    padding: 1rem 1.2rem;
+
+    .order-row {
+      flex-direction: column;
+      gap: 0.25rem;
+      margin-bottom: 0.8rem;
+
+      .order-value {
+        text-align: left;
+      }
+    }
+  }
+
+  .action-group .btn {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .action-group {
+    flex-direction: column;
+    gap: 0.75rem;
+
+    .btn {
+      justify-content: center;
+    }
+  }
+
+  .help-link {
+    font-size: 0.75rem;
+  }
+}

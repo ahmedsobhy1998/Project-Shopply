@@ -1,0 +1,55 @@
+<div class="checkout-container">
+    <div class="checkout-card">
+        <h1 class="checkout-title">Checkout</h1>
+        <p class="checkout-subtitle">Complete your purchase by filling out the information below.</p>
+
+        <form [formGroup]="checkOutForm" (ngSubmit)="onSubmit()" novalidate>
+            <!-- Details (Address) -->
+            <div class="form-group">
+                <label for="details">Delivery Address *</label>
+                <textarea id="details" formControlName="details" rows="3"
+                    placeholder="Street, building number, apartment, landmark..."
+                    [class.is-invalid]="checkOutForm.get('details')?.invalid && checkOutForm.get('details')?.touched"></textarea>
+                <div class="invalid-feedback"
+                    *ngIf="checkOutForm.get('details')?.invalid && checkOutForm.get('details')?.touched">
+                    Address is required.
+                </div>
+            </div>
+
+            <!-- Phone -->
+            <div class="form-group">
+                <label for="phone">Phone Number *</label>
+                <input type="tel" id="phone" formControlName="phone" placeholder="01X XXXX XXXX"
+                    [class.is-invalid]="checkOutForm.get('phone')?.invalid && checkOutForm.get('phone')?.touched" />
+                <div class="invalid-feedback"
+                    *ngIf="checkOutForm.get('phone')?.errors?.['required'] && checkOutForm.get('phone')?.touched">
+                    Phone number is required.
+                </div>
+                <div class="invalid-feedback"
+                    *ngIf="checkOutForm.get('phone')?.errors?.['pattern'] && checkOutForm.get('phone')?.touched">
+                    Enter a valid Egyptian phone number (e.g., 01012345678).
+                </div>
+            </div>
+
+            <!-- City -->
+            <div class="form-group">
+                <label for="city">City *</label>
+                <input type="text" id="city" formControlName="city" placeholder="Cairo, Alexandria, Giza..."
+                    [class.is-invalid]="checkOutForm.get('city')?.invalid && checkOutForm.get('city')?.touched" />
+                <div class="invalid-feedback"
+                    *ngIf="checkOutForm.get('city')?.invalid && checkOutForm.get('city')?.touched">
+                    City is required.
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn-submit" [disabled]="checkOutForm.invalid">
+                Place Order
+            </button>
+        </form>
+
+        <div class="secure-notice">
+            <span>🔒 Secure payment & encryption</span>
+        </div>
+    </div>
+</div>

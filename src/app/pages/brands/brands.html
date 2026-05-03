@@ -1,0 +1,57 @@
+<p-toast position="top-right" [baseZIndex]="10000" />
+
+<div class="brands-container">
+  <div class="brands-wrapper">
+    <!-- Header -->
+    <div class="brands-header">
+      <h1>Our Brands</h1>
+      <p>Discover top brands we work with</p>
+    </div>
+
+    <!-- Loading State -->
+    @if (isLoading) {
+    <div class="loading-state">
+      <i class="fas fa-spinner fa-spin"></i>
+      <span>Loading brands...</span>
+    </div>
+    }
+
+    <!-- Error State -->
+    @if (errorMessage) {
+    <div class="api-error-message">
+      <i class="fas fa-exclamation-circle"></i>
+      <span>{{ errorMessage }}</span>
+    </div>
+    }
+
+    <!-- Brands Grid -->
+    @if (!isLoading && !errorMessage) {
+    @if (brands.length > 0) {
+    <div class="brands-grid">
+      @for (brand of brands; track brand._id) {
+      <div class="brand-card">
+        <div class="brand-logo-wrapper">
+          <img [src]="brand.image" [alt]="brand.name" class="brand-logo" />
+        </div>
+        <div class="brand-info">
+          <h3 class="brand-name">{{ brand.name }}</h3>
+          <p class="brand-description">{{ brand.slug }}</p>
+        </div>
+        <!-- Optional: Link to products by this brand -->
+        <a [routerLink]="['/brands', brand._id, 'products']" class="brand-link">
+          View Products
+        </a>
+      </div>
+      }
+    </div>
+    } @else {
+    <div class="empty-state">
+      <i class="fas fa-trademark empty-icon"></i>
+      <h2>No brands found</h2>
+      <p>Brands list is currently empty.</p>
+      <a routerLink="/home" class="home-link">Go to Home</a>
+    </div>
+    }
+    }
+  </div>
+</div>

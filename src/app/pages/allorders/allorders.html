@@ -1,0 +1,48 @@
+<div class="success-container">
+  <div class="success-card">
+    <!-- Animated success icon -->
+    <div class="icon-wrapper">
+      <div class="checkmark-circle">
+        <i class="fas fa-check"></i>
+      </div>
+    </div>
+
+    <h1 class="success-title">Order Confirmed!</h1>
+    <p class="success-message">
+      Thank you for shopping with Shopply. Your order has been placed successfully.
+    </p>
+
+    <!-- Order summary card (dark theme, matches navbar style) -->
+    <div class="order-summary">
+      <div class="order-row">
+        <span class="order-label">Order number</span>
+        <span class="order-value">{{ orderNumber }}</span>
+      </div>
+      <div class="order-row">
+        <span class="order-label">Estimated delivery</span>
+        <span class="order-value">{{ estimatedDate }}</span>
+      </div>
+      
+      <!-- <div class="order-row">
+        <span class="order-label">Confirmation email</span>
+        <span class="order-value">{{ userEmail }}</span>
+      </div> -->
+    </div>
+
+    <!-- Action buttons -->
+    <div class="action-group">
+      <a routerLink="/home" class="btn btn-outline">
+        <i class="fas fa-arrow-left"></i> Continue Shopping
+      </a>
+      <!-- <a routerLink="/account/orders" class="btn btn-primary">
+        View My Orders <i class="fas fa-arrow-right"></i>
+      </a> -->
+    </div>
+
+    <!-- Help link -->
+    <div class="help-link">
+      Need help? <a routerLink="/about">Contact our support team</a>
+
+    </div>
+  </div>
+</div>

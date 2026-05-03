@@ -1,0 +1,67 @@
+<p-toast position="top-right" [baseZIndex]="10000" />
+
+<div class="wishlist-container">
+  <div class="wishlist-wrapper">
+    <!-- Header -->
+    <div class="wishlist-header">
+      <h1>My Wishlist</h1>
+      @if (wishlistItems.length) {
+        <p class="wishlist-summary">
+          {{ wishlistItems.length }} item{{ wishlistItems.length !== 1 ? 's' : '' }}
+        </p>
+      }
+    </div>
+
+    <!-- Loading State -->
+    @if (isLoading) {
+      <div class="loading-state">
+        <i class="fas fa-spinner fa-spin"></i>
+        <span>Loading your wishlist...</span>
+      </div>
+    }
+
+    <!-- Error State -->
+    @if (errorMessage) {
+      <div class="api-error-message">
+        <i class="fas fa-exclamation-circle"></i>
+        <span>{{ errorMessage }}</span>
+      </div>
+    }
+
+    <!-- Wishlist Grid -->
+    @if (!isLoading && !errorMessage) {
+      @if (wishlistItems.length) {
+        <div class="wishlist-grid">
+          @for (product of wishlistItems; track product._id) {
+            <div class="wishlist-card">
+              <!-- Link to details using product._id -->
+              <div class="card-image" [routerLink]="['/details', product._id]">
+                <img
+                  [src]="product.imageCover"
+                  [alt]="product.title"
+                  (error)="$event.target.src = 'assets/placeholder.png'"
+                />
+              </div>
+              <div class="card-body">
+                <h3 class="product-title">{{ product.title }}</h3>
+                <span class="product-price">{{ product.price | currency:'EGP ' }}</span>
+                <!-- Remove button uses product._id -->
+                <button class="remove-btn" (click)="removeFromWishlist(product._id)">
+                  <i class="fas fa-trash-alt"></i>
+                  <span>Remove</span>
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+      } @else {
+        <div class="empty-wishlist">
+          <i class="fas fa-heart-broken empty-icon"></i>
+          <h2>Your wishlist is empty</h2>
+          <p>Items you love will appear here.</p>
+          <a routerLink="/products" class="browse-btn">Browse Products</a>
+        </div>
+      }
+    }
+  </div>
+</div>

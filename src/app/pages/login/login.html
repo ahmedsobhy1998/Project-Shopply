@@ -1,0 +1,90 @@
+<div class="login-container">
+  <div class="login-card">
+    <div class="card-header">
+      <h2>Welcome Back</h2>
+      <p class="subtitle">Sign in to your Shopply account</p>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+      <!-- Email Field -->
+      <div class="form-group">
+        <label for="email" class="form-label">Email Address</label>
+        <div class="input-wrapper">
+          <i class="fas fa-envelope input-icon"></i>
+          <input
+            type="email"
+            id="email"
+            formControlName="email"
+            class="form-input"
+            placeholder="you@example.com"
+            autocomplete="email"
+          />
+        </div>
+        @if (loginForm.get('email')?.invalid && loginForm.get('email')?.touched) {
+          <span class="error-message">Valid email is required</span>
+        }
+      </div>
+
+      <!-- Password Field -->
+      <div class="form-group">
+        <label for="password" class="form-label">Password</label>
+        <div class="input-wrapper">
+          <i class="fas fa-lock input-icon"></i>
+          <input
+            [type]="showPassword ? 'text' : 'password'"
+            id="password"
+            formControlName="password"
+            class="form-input"
+            placeholder="••••••••"
+            autocomplete="current-password"
+          />
+          <button
+            type="button"
+            class="toggle-password"
+            (click)="showPassword = !showPassword"
+            aria-label="Toggle password visibility"
+          >
+            <i class="fas" [class.fa-eye]="!showPassword" [class.fa-eye-slash]="showPassword"></i>
+          </button>
+        </div>
+        @if (loginForm.get('password')?.invalid && loginForm.get('password')?.touched) {
+          <span class="error-message">Password is required</span>
+        }
+      </div>
+
+      <!-- Forgot Password Link -->
+      <div class="forgot-password-wrapper">
+        <a routerLink="/forgot-password" class="forgot-password-link">Forgot password?</a>
+      </div>
+
+      <!-- API Error Message -->
+      @if (apiErrorMessage) {
+        <div class="api-error-message">
+          <i class="fas fa-exclamation-circle"></i>
+          <span>{{ apiErrorMessage }}</span>
+        </div>
+      }
+
+      <!-- Submit Button -->
+      <button
+        type="submit"
+        class="submit-btn"
+        [disabled]="loginForm.invalid || isLoading"
+      >
+        @if (!isLoading) {
+          <span>Sign In</span>
+          <i class="fas fa-arrow-right"></i>
+        } @else {
+          <i class="fas fa-spinner fa-spin"></i>
+          <span>Signing in...</span>
+        }
+      </button>
+
+      <!-- Register Link -->
+      <p class="register-prompt">
+        Don't have an account?
+        <a routerLink="/register" class="register-link">Create account</a>
+      </p>
+    </form>
+  </div>
+</div>

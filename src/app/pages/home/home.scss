@@ -1,0 +1,205 @@
+// Shopply Color Palette
+$primary-blue: #3b82f6;
+$dark-bg: #0f1117;
+$border-color: rgba(255, 255, 255, 0.08);
+$text-white: #ffffff;
+$text-muted: #9ca3af;
+$price-gold: #fbbf24;
+
+/*h2 styling*/
+h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #3b82f6; // primary blue
+  margin-bottom: 1.5rem;
+  position: relative;
+  display: inline-block;
+  letter-spacing: -0.5px;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 60%;
+    height: 3px;
+    background: #3b82f6; // solid primary color
+    border-radius: 3px;
+  }
+
+  &:hover {
+    text-shadow: 0 0 8px rgba(#3b82f6, 0.3);
+  }
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 3rem; 
+  width: 100%; // Ensures it takes the full width of the screen
+}
+
+/* Grid Container */
+.product-grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+  padding: 1rem;
+}
+
+/* --- ENHANCED CARD HOVER ANIMATION --- */
+:host ::ng-deep .modern-card .p-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  overflow: hidden;
+  background: $dark-bg;
+  border: 1px solid $border-color;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+
+
+  // Advanced transition for a "fluid" feel
+  transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+  will-change: transform, box-shadow;
+
+  &:hover {
+    
+    transform: translateY(-12px) scale(1.02);
+
+    border-color: rgba($primary-blue, 0.6);
+    box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.7),
+      0 0 20px rgba($primary-blue, 0.15);
+
+    .product-image {
+      transform: scale(1.1);
+    }
+
+    .product-title {
+      color: lighten($primary-blue, 10%); 
+    }
+
+    .cart-btn {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 15px rgba(0, 0, 0, 0.4);
+    }
+  }
+
+  .p-card-body {
+    flex-grow: 1;
+    padding: 1rem;
+  }
+}
+
+/* Header & Image */
+.card-header-wrapper {
+  position: relative;
+  background-color: #ffffff;
+  overflow: hidden;
+
+  .product-image {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    padding: 1.5rem;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+  }
+
+  .wishlist-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: rgba(255, 255, 255, 0.8) !important;
+    color: #ef4444 !important;
+    transition: all 0.3s ease !important;
+    z-index: 2;
+
+    &:hover {
+      background: #ef4444 !important;
+      color: white !important;
+      transform: scale(1.15) rotate(5deg);
+    }
+  }
+}
+
+/* Text Content */
+.product-title {
+  margin: 0.5rem 0;
+  font-size: 1rem;
+  color: $primary-blue;
+  font-weight: 600;
+  min-height: 2.5rem;
+  line-height: 1.4;
+  transition: color 0.3s ease;
+}
+
+.category-label {
+  font-size: 0.75rem;
+  color: $text-muted;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.price-rating-split {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.product-price {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #1e2741;
+}
+
+.rating-box {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(59, 130, 246, 0.15);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  padding: 4px 10px;
+  border-radius: 20px;
+  color: $price-gold;
+  font-size: 0.85rem;
+  font-weight: 700;
+
+  i {
+    font-size: 0.75rem;
+  }
+
+  span {
+    color: #0f1117;
+  }
+}
+
+/* Button Micro-interactions */
+.cart-btn {
+  width: 100%;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  background: $primary-blue !important;
+  border: none !important;
+  padding: 0.6rem !important;
+  transition: all 0.3s ease !important;
+
+  i {
+    transition: transform 0.3s ease;
+  }
+
+  &:hover {
+    background: darken($primary-blue, 8%) !important;
+
+    i {
+      transform: translateX(4px);
+    }
+  }
+
+  &:active {
+    transform: scale(0.94) !important;
+    background: darken($primary-blue, 15%) !important;
+  }
+}
+

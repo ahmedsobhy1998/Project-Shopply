@@ -1,0 +1,98 @@
+<div class="cart-container">
+    <div class="cart-wrapper">
+        <!-- Header -->
+        <div class="cart-header">
+            <h1>Shopping Cart</h1>
+            @if (cartDetails) {
+            <p class="cart-summary">
+                {{ cartDetails.products.length }} item{{ cartDetails.products.length !== 1 ? 's' : '' }}
+            </p>
+            }
+        </div>
+
+        <!-- Cart Content -->
+        <div class="cart-content">
+            <!-- Cart Items -->
+            <div class="cart-items">
+                @for (item of cartDetails.products; track item.product._id) {
+                <div class="cart-item">
+                    <!-- Product Image -->
+                    <div class="item-image">
+                        <img [src]="item.product.imageCover" [alt]="item.product.title" />
+                    </div>
+
+                    <!-- Product Details -->
+                    <div class="item-details">
+                        <h3 class="item-title">{{ item.product.title }}</h3>
+                        <p class="item-category">{{ item.product.category.name }}</p>
+                        @if (item.product.brand) {
+                        <p class="item-brand">
+                            <i class="fas fa-tag"></i> {{ item.product.brand.name }}
+                        </p>
+                        }
+                    </div>
+
+                    <!-- Quantity Controls -->
+                    <div class="item-quantity">
+                        <button class="qty-btn" (click)="updateCount(item.product._id, item.count - 1)">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <span class="qty-value">{{ item.count }}</span>
+                        <button class="qty-btn" (click)="updateCount(item.product._id, item.count + 1)">
+                            <i class=" fas fa-plus"></i>
+                        </button>
+                    </div>
+
+                    <!-- Price & Remove -->
+                    <div class="item-price">
+                        <span class="price-value">{{ item.price | currency:'EGP ' }}</span>
+                        <button class="remove-btn" (click)="removeItem(item.product._id)">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    </div>
+                </div>
+
+
+                } @empty {
+                <div class="empty-cart">
+                    <i class="fas fa-shopping-bag empty-icon"></i>
+                    <h2>Your cart is empty</h2>
+                    <p>Looks like you haven't added anything to your cart yet.</p>
+                    <a routerLink="/home" class="continue-shopping-btn">Continue Shopping</a>
+                </div>
+
+
+                }
+
+
+            </div>
+
+            <!-- Order Summary -->
+            @if (cartDetails && cartDetails.products.length > 0) {
+            <div class="cart-summary-card">
+                <h2>Order Summary</h2>
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span>{{ cartDetails.totalCartPrice | currency:'EGP ' }}</span>
+                </div>
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <span class="shipping-value">Calculated at checkout</span>
+                </div>
+                <div class="summary-divider"></div>
+                <div class="summary-row total-row">
+                    <span>Total</span>
+                    <span class="total-value">{{ cartDetails.totalCartPrice | currency:'EGP ' }}</span>
+                </div>
+                <button class="checkout-btn" [routerLink]="['/checkout', cartDetails._id]">
+                    Proceed to Checkout
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+                <p class="continue-link">
+                    <a routerLink="/home"><i class="fas fa-arrow-left"></i> Continue Shopping</a>
+                </p>
+            </div>
+            }
+        </div>
+    </div>
+</div>

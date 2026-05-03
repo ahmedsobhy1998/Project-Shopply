@@ -1,0 +1,45 @@
+<section class="categories-section">
+  <div class="section-header">
+    <h2>Shop by Category</h2>
+    <p>Explore our curated collections</p>
+  </div>
+
+  <!-- Loading State -->
+  @if (displayLoading) {
+  <div class="loading-container">
+    <div class="spinner"></div>
+  </div>
+  }
+
+  <!-- Categories Carousel -->
+  @if (!displayLoading && displayCategories.length) {
+  <div class="categories-carousel-wrapper">
+    <owl-carousel-o [options]="customOptions">
+      @for (category of displayCategories; track category._id) {
+      <ng-template carouselSlide>
+        <div class="category-card">
+          <div class="category-image-wrapper">
+            <img [src]="category.image" [alt]="category.name" class="category-image" loading="lazy" />
+            <div class="category-overlay"></div>
+          </div>
+          <div class="category-info">
+            <h3 class="category-name">{{ category.name }}</h3>
+            <span class="category-link">
+              Shop Now <i class="fas fa-arrow-right"></i>
+            </span>
+          </div>
+        </div>
+      </ng-template>
+      }
+    </owl-carousel-o>
+  </div>
+  }
+
+  <!-- Empty State -->
+  @if (!displayLoading && !displayCategories.length) {
+  <div class="empty-state">
+    <i class="fas fa-box-open"></i>
+    <p>No categories available at the moment.</p>
+  </div>
+  }
+</section>

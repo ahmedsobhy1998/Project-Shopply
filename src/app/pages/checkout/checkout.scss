@@ -1,0 +1,136 @@
+// Variables matching the main website design (adjust colors/fonts as needed)
+$primary: #2c7da0;      // main brand color
+$primary-dark: #1f5068;
+$error: #e74c3c;
+$gray-light: #f8f9fa;
+$gray-border: #e2e8f0;
+$text-dark: #1e293b;
+$text-muted: #64748b;
+$border-radius: 16px;
+$box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.1);
+
+.checkout-container {
+  max-width: 800px;
+  margin: 3rem auto;
+  padding: 1rem;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+}
+
+.checkout-card {
+  background: white;
+  border-radius: $border-radius;
+  box-shadow: $box-shadow;
+  padding: 2rem 2rem 2.5rem;
+  transition: all 0.2s ease;
+
+  @media (max-width: 640px) {
+    padding: 1.5rem;
+  }
+}
+
+.checkout-title {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: $text-dark;
+  margin: 0 0 0.5rem 0;
+  letter-spacing: -0.3px;
+}
+
+.checkout-subtitle {
+  color: $text-muted;
+  margin-bottom: 2rem;
+  font-size: 0.95rem;
+  border-bottom: 1px solid $gray-border;
+  padding-bottom: 1rem;
+}
+
+.form-group {
+  margin-bottom: 1.6rem;
+
+  label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    color: $text-dark;
+    font-size: 0.9rem;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    font-size: 1rem;
+    border: 1.5px solid $gray-border;
+    border-radius: 12px;
+    font-family: inherit;
+    transition: all 0.2s;
+    background-color: white;
+    color: $text-dark;
+
+    &:focus {
+      outline: none;
+      border-color: $primary;
+      box-shadow: 0 0 0 3px rgba($primary, 0.2);
+    }
+
+    &.is-invalid {
+      border-color: $error;
+      background-color: #fff5f5;
+    }
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 90px;
+  }
+}
+
+.invalid-feedback {
+  color: $error;
+  font-size: 0.8rem;
+  margin-top: 0.4rem;
+  display: block;
+}
+
+.btn-submit {
+  background-color: $primary;
+  color: white;
+  border: none;
+  width: 100%;
+  padding: 1rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 40px;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 0.8rem;
+  font-family: inherit;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+
+  &:hover:not(:disabled) {
+    background-color: $primary-dark;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  &:disabled {
+    background-color: #b0c4de;
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+}
+
+.secure-notice {
+  text-align: center;
+  margin-top: 2rem;
+  font-size: 0.8rem;
+  color: $text-muted;
+  border-top: 1px solid $gray-border;
+  padding-top: 1.5rem;
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+}

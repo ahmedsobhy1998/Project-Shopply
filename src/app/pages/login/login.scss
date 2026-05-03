@@ -1,0 +1,267 @@
+// Same variables as navbar and register
+$primary-color: #3b82f6;
+$dark-bg-start: #0a0c10;
+$dark-bg-end: #0f1117;
+$text-light: #e5e7eb;
+$text-muted: #9ca3af;
+$text-darker: #cbd5e1;
+$transition-base: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+$shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+$error-color: #ef4444;
+
+:host {
+  display: block;
+  min-height: 100vh;
+  background: linear-gradient(135deg, $dark-bg-start 0%, $dark-bg-end 100%);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.login-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  background: rgba(15, 17, 23, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  padding: 2.5rem 2rem;
+  box-shadow: $shadow-lg;
+  transition: $transition-base;
+
+  &:hover {
+    border-color: rgba($primary-color, 0.3);
+    box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.5), 0 0 20px rgba($primary-color, 0.1);
+  }
+}
+
+.card-header {
+  text-align: center;
+  margin-bottom: 2rem;
+
+  h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: $primary-color;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.5px;
+  }
+
+  .subtitle {
+    color: $text-muted;
+    font-size: 0.95rem;
+  }
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: $text-darker;
+  margin-left: 0.25rem;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  .input-icon {
+    position: absolute;
+    left: 1rem;
+    color: $text-muted;
+    font-size: 1rem;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .form-input {
+    width: 100%;
+    padding: 0.85rem 1rem 0.85rem 2.75rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: $text-light;
+    font-size: 0.95rem;
+    font-family: inherit;
+    transition: $transition-base;
+    outline: none;
+
+    &::placeholder {
+      color: $text-muted;
+      opacity: 0.7;
+    }
+
+    &:focus {
+      border-color: $primary-color;
+      background: rgba($primary-color, 0.05);
+      box-shadow: 0 0 0 3px rgba($primary-color, 0.15);
+    }
+
+    &.ng-invalid.ng-touched {
+      border-color: $error-color;
+
+      &:focus {
+        box-shadow: 0 0 0 3px rgba($error-color, 0.15);
+      }
+    }
+  }
+
+  .toggle-password {
+    position: absolute;
+    right: 1rem;
+    background: transparent;
+    border: none;
+    color: $text-muted;
+    cursor: pointer;
+    padding: 0.25rem;
+    font-size: 1rem;
+    transition: $transition-base;
+
+    &:hover {
+      color: $primary-color;
+    }
+  }
+}
+
+.error-message {
+  font-size: 0.75rem;
+  color: $error-color;
+  margin-left: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.forgot-password-wrapper {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -0.5rem;
+
+  .forgot-password-link {
+    font-size: 0.85rem;
+    color: $primary-color;
+    text-decoration: none;
+    font-weight: 500;
+    transition: $transition-base;
+
+    &:hover {
+      color: lighten($primary-color, 15%);
+      text-decoration: underline;
+    }
+  }
+}
+
+.submit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.9rem 1.5rem;
+  margin-top: 0.5rem;
+  background: $primary-color;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: $transition-base;
+  box-shadow: 0 4px 12px rgba($primary-color, 0.3);
+
+  i {
+    font-size: 0.9rem;
+    transition: transform 0.2s ease;
+  }
+
+  &:hover:not(:disabled) {
+    background: darken($primary-color, 5%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba($primary-color, 0.4);
+
+    i {
+      transform: translateX(3px);
+    }
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.register-prompt {
+  text-align: center;
+  margin-top: 1.5rem;
+  color: $text-muted;
+  font-size: 0.9rem;
+
+  .register-link {
+    color: $primary-color;
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 0.25rem;
+    transition: $transition-base;
+
+    &:hover {
+      color: lighten($primary-color, 15%);
+      text-decoration: underline;
+    }
+  }
+}
+
+// API error message
+.api-error-message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: rgba($error-color, 0.1);
+  border: 1px solid rgba($error-color, 0.3);
+  color: lighten($error-color, 10%);
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-align: center;
+
+  i {
+    font-size: 0.9rem;
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 480px) {
+  .login-card {
+    padding: 2rem 1.25rem;
+  }
+
+  .card-header h2 {
+    font-size: 1.75rem;
+  }
+
+  .form-input {
+    padding: 0.75rem 1rem 0.75rem 2.5rem;
+  }
+}

@@ -1,0 +1,177 @@
+$primary-color: #3b82f6;
+$dark-bg-start: #0a0c10;
+$dark-bg-end: #0f1117;
+$text-light: #e5e7eb;
+$text-muted: #9ca3af;
+$text-darker: #cbd5e1;
+$transition-base: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+$shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+$error-color: #ef4444;
+
+:host {
+  display: block;
+  min-height: 100vh;
+  background: linear-gradient(135deg, $dark-bg-start 0%, $dark-bg-end 100%);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.profile-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+}
+
+.profile-card {
+  width: 100%;
+  max-width: 480px;
+  background: rgba(15, 17, 23, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  padding: 2.5rem 2rem;
+  box-shadow: $shadow-lg;
+  transition: $transition-base;
+
+  &:hover {
+    border-color: rgba($primary-color, 0.3);
+    box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.5), 0 0 20px rgba($primary-color, 0.1);
+  }
+}
+
+.profile-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.avatar-section {
+  text-align: center;
+  .avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: $primary-color;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    font-size: 2rem;
+    font-weight: 700;
+    color: white;
+  }
+  .user-name {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: $text-light;
+    margin-bottom: 0.25rem;
+  }
+  .user-email {
+    color: $text-muted;
+    font-size: 0.95rem;
+  }
+}
+
+.details-list {
+  width: 100%;
+  .detail-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    color: $text-darker;
+    i {
+      color: $primary-color;
+      width: 20px;
+    }
+  }
+}
+
+.quick-links {
+  display: flex;
+  gap: 0.75rem;
+  width: 100%;
+  justify-content: center;
+  .quick-link {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.6rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    text-decoration: none;
+    color: $text-darker;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: $transition-base;
+    i {
+      font-size: 0.9rem;
+    }
+    &:hover {
+      background: rgba($primary-color, 0.1);
+      border-color: rgba($primary-color, 0.3);
+      color: white;
+    }
+  }
+}
+
+.actions {
+  display: flex;
+  gap: 0.75rem;
+  width: 100%;
+  .action-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    border-radius: 12px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: $transition-base;
+    font-family: inherit;
+    font-size: 0.95rem;
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+  .logout-btn {
+    background: rgba($error-color, 0.1);
+    border: 1px solid rgba($error-color, 0.3);
+    color: lighten($error-color, 10%);
+    &:hover:not(:disabled) {
+      background: $error-color;
+      color: white;
+      border-color: $error-color;
+    }
+  }
+  .edit-btn {
+    background: rgba($primary-color, 0.1);
+    border: 1px solid rgba($primary-color, 0.3);
+    color: $primary-color;
+    &:hover:not(:disabled) {
+      background: $primary-color;
+      color: white;
+      border-color: $primary-color;
+    }
+  }
+}
+
+// Responsive
+@media (max-width: 480px) {
+  .profile-card {
+    padding: 2rem 1.25rem;
+  }
+  .quick-links {
+    flex-direction: column;
+  }
+}

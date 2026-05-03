@@ -1,0 +1,114 @@
+<div class="contact-container">
+  <!-- Hero Section -->
+  <div class="hero-section">
+    <h1 class="hero-title">Contact Us</h1>
+    <p class="hero-subtitle">We'd love to hear from you. Reach out anytime.</p>
+  </div>
+
+  <div class="contact-grid">
+    <!-- Contact Info Cards -->
+    <div class="info-cards">
+      <div class="info-card">
+        <div class="icon-wrapper">
+          <i class="fas fa-map-marker-alt"></i>
+        </div>
+        <h3>Visit Us</h3>
+        <p>123 Shopply Street<br>Downtown, Cairo, Egypt</p>
+      </div>
+      <div class="info-card">
+        <div class="icon-wrapper">
+          <i class="fas fa-phone-alt"></i>
+        </div>
+        <h3>Call Us</h3>
+        <p>+20 123 456 7890<br>+20 109 876 5432</p>
+      </div>
+      <div class="info-card">
+        <div class="icon-wrapper">
+          <i class="fas fa-envelope"></i>
+        </div>
+        <h3>Email Us</h3>
+        <p>support&#64;shopply.com<br>sales&#64;shopply.com</p>
+      </div>
+      <div class="info-card">
+        <div class="icon-wrapper">
+          <i class="fas fa-clock"></i>
+        </div>
+        <h3>Working Hours</h3>
+        <p>Mon - Fri: 9am - 9pm<br>Sat - Sun: 10am - 6pm</p>
+      </div>
+    </div>
+
+    <!-- Contact Form + Map -->
+    <div class="form-map-wrapper">
+      <div class="form-card">
+        <h2>Send us a message</h2>
+        <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Full Name *</label>
+              <input type="text" id="name" formControlName="name" placeholder="John Doe">
+              @if (contactForm.get('name')?.invalid && contactForm.get('name')?.touched) {
+                <span class="error-text">Name is required</span>
+              }
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" formControlName="email" placeholder="hello@example.com">
+              @if (contactForm.get('email')?.invalid && contactForm.get('email')?.touched) {
+                <span class="error-text">Valid email required</span>
+              }
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="subject">Subject *</label>
+            <input type="text" id="subject" formControlName="subject" placeholder="How can we help?">
+            @if (contactForm.get('subject')?.invalid && contactForm.get('subject')?.touched) {
+              <span class="error-text">Subject is required</span>
+            }
+          </div>
+          <div class="form-group">
+            <label for="message">Message *</label>
+            <textarea id="message" formControlName="message" rows="5" placeholder="Tell us more..."></textarea>
+            @if (contactForm.get('message')?.invalid && contactForm.get('message')?.touched) {
+              <span class="error-text">Message is required</span>
+            }
+          </div>
+          <button type="submit" class="btn-submit" [disabled]="contactForm.invalid || isSubmitting">
+            @if (isSubmitting) {
+              <i class="fas fa-spinner fa-spin"></i> Sending...
+            } @else {
+              <i class="fas fa-paper-plane"></i> Send Message
+            }
+          </button>
+        </form>
+        @if (submitted) {
+          <div class="form-success">
+            <i class="fas fa-check-circle"></i> Message sent successfully! We'll get back to you soon.
+          </div>
+        }
+      </div>
+
+      <!-- Map Placeholder -->
+      <div class="map-card">
+        <h3><i class="fas fa-location-dot"></i> Find us here</h3>
+        <div class="map-placeholder">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3453.207!2d31.235725!3d30.044420!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1458469235579697%3A0x6e70d9e5c6e4c7b5!2sDowntown%20Cairo!5e0!3m2!1sen!2seg!4v1699999999999!5m2!1sen!2seg" 
+            width="100%" 
+            height="250" 
+            style="border:0; border-radius: 16px;" 
+            allowfullscreen="" 
+            loading="lazy">
+          </iframe>
+        </div>
+        <p class="map-note">📍 Downtown Cairo — easy access by metro or car.</p>
+      </div>
+    </div>
+
+    <!-- FAQ teaser -->
+    <div class="faq-teaser">
+      <h3>Frequently Asked Questions</h3>
+      <p>Can't find what you're looking for? Check our <a routerLink="/faq">FAQ page</a> or reach out via the form above.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,90 @@
+<p-toast position="top-right" [baseZIndex]="10000" />
+
+<div class="brand-products-container">
+  <!-- Back to Brands -->
+  <div class="breadcrumb">
+    <a routerLink="/brands" class="back-link">
+      <i class="fas fa-arrow-left"></i>
+      <span>Back to Brands</span>
+    </a>
+  </div>
+
+  <!-- Header -->
+  <div class="page-header">
+    <h1>{{ brandName || 'Products' }}</h1>
+    <p>Showing all products from this brand</p>
+  </div>
+
+  <!-- Loading State -->
+  @if (isLoading) {
+    <div class="loading-state">
+      <i class="fas fa-spinner fa-spin"></i>
+      <span>Loading products...</span>
+    </div>
+  }
+
+  <!-- Error State -->
+  @if (errorMessage) {
+    <div class="api-error-message">
+      <i class="fas fa-exclamation-circle"></i>
+      <span>{{ errorMessage }}</span>
+    </div>
+  }
+
+  <!-- Product Grid -->
+  @if (!isLoading && !errorMessage) {
+    @if (products.length > 0) {
+      <div class="product-grid-container">
+        @for (item of products; track item._id) {
+          <p-card class="modern-card" [routerLink]="['/details', item._id]">
+            <ng-template pTemplate="header">
+              <div class="card-header-wrapper">
+                <img [src]="item.imageCover" [alt]="item.title" class="product-image" />
+                <div class="card-badges">
+                  <span class="category-badge">{{ item.category.name }}</span>
+                </div>
+                <button
+                  pButton
+                  icon="pi pi-heart"
+                  class="p-button-rounded p-button-text wishlist-btn"
+                  aria-label="Add to Wishlist"
+                  (click)="$event.stopPropagation(); addProductToWishlist(item._id)"
+                ></button>
+              </div>
+            </ng-template>
+
+            <div class="product-details">
+              <h3 class="product-title" [title]="item.title">
+                {{ item.title | slice:0:40 }}{{ item.title.length > 40 ? '…' : '' }}
+              </h3>
+              <div class="product-meta">
+                <span class="product-price">{{ item.price | currency:'EGP' }}</span>
+                <div class="rating-box">
+                  <i class="pi pi-star-fill"></i>
+                  <span>{{ item.ratingsAverage }}</span>
+                </div>
+              </div>
+            </div>
+
+            <ng-template pTemplate="footer">
+              <button
+                pButton
+                label="Add to Cart"
+                icon="pi pi-shopping-cart"
+                class="p-button-raised cart-btn"
+                (click)="$event.stopPropagation(); addProductToCart(item._id)"
+              ></button>
+            </ng-template>
+          </p-card>
+        }
+      </div>
+    } @else {
+      <div class="empty-state">
+        <i class="fas fa-box-open empty-icon"></i>
+        <h2>No products found</h2>
+        <p>This brand doesn’t have any products yet.</p>
+        <a routerLink="/brands" class="browse-btn">All Brands</a>
+      </div>
+    }
+  }
+</div>
