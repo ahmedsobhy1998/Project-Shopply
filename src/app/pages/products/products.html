@@ -1,51 +1,137 @@
 <p-toast position="top-right" [baseZIndex]="10000" />
 
-<div class="section-header">
-  <h2>Popular Products</h2>
-  <p>Browse all of our latest products</p>
-</div>
+<div class="products-section-container">
+  <!-- Section Header -->
+  <div class="section-header">
+    <div class="header-badge">
+      <i class="fas fa-fire"></i>
+      <span>Curated Catalog</span>
+    </div>
+    <h2>Trending Products</h2>
+    <p>Discover our best-rated styles, everyday essentials, and tech trends</p>
+  </div>
 
-<section class="product-grid-container">
-  @for (item of products; track item._id) {
-  <p-card class="modern-card" [routerLink]="['/details', item._id]">
-    <ng-template pTemplate="header">
-      <div class="card-header-wrapper">
-        <img [src]="item.imageCover" [alt]="item.title" class="product-image" />
-        <div class="card-badges">
-          <span class="category-badge">{{ item.category.name }}</span>
-        </div>
-        <button
-          pButton
-          icon="pi pi-heart"
-          class="p-button-rounded p-button-text wishlist-btn"
-          aria-label="Add to Wishlist"
-          (click)="$event.stopPropagation(); addProductToWishlist(item._id)"
-        ></button>
-      </div>
-    </ng-template>
-
-    <div class="product-details">
-      <h3 class="product-title" [title]="item.title">
-        {{ item.title | slice:0:40 }}{{ item.title.length > 40 ? '…' : '' }}
-      </h3>
-      <div class="product-meta">
-        <span class="product-price">{{ item.price | currency:'EGP' }}</span>
-        <div class="rating-box">
-          <i class="pi pi-star-fill"></i>
-          <span>{{ item.ratingsAverage }}</span>
-        </div>
-      </div>
+  <!-- Search & Filter Controls -->
+  <div class="filters-bar">
+    <div class="search-input-wrapper">
+      <i class="fas fa-search search-icon"></i>
+      <input
+        type="text"
+        [(ngModel)]="searchQuery"
+        placeholder="Search products by title..."
+        class="search-input"
+      />
+      @if (searchQuery) {
+        <button class="clear-search-btn" (click)="searchQuery = ''">
+          <i class="fas fa-times"></i>
+        </button>
+      }
     </div>
 
-    <ng-template pTemplate="footer">
-      <button
-        pButton
-        label="Add to Cart"
-        icon="pi pi-shopping-cart"
-        class="p-button-raised cart-btn"
-        (click)="$event.stopPropagation(); addProductToCart(item._id)"
-      ></button>
-    </ng-template>
-  </p-card>
+    <!-- Category Pills -->
+    @if (categories.length > 0) {
+      <div class="category-pills">
+        <button
+          class="pill-btn"
+          [class.active]="selectedCategory === ''"
+          (click)="selectedCategory = ''"
+        >
+          All
+        </button>
+        @for (cat of categories; track cat._id) {
+          <button
+            class="pill-btn"
+            [class.active]="selectedCategory === cat._id"
+            (click)="selectedCategory = selectedCategory === cat._id ? '' : cat._id"
+          >
+            {{ cat.name }}
+          </button>
+        }
+      </div>
+    }
+  </div>
+
+  <!-- Loading Skeletons -->
+  @if (isLoading) {
+    <div class="product-grid-container">
+      @for (i of [1,2,3,4,5,6,7,8]; track i) {
+        <div class="skeleton-card">
+          <div class="skeleton-image shimmer"></div>
+          <div class="skeleton-content">
+            <div class="skeleton-line shimmer line-sm"></div>
+            <div class="skeleton-line shimmer line-lg"></div>
+            <div class="skeleton-line shimmer line-md"></div>
+            <div class="skeleton-btn shimmer"></div>
+          </div>
+        </div>
+      }
+    </div>
   }
-</section>
+
+  <!-- Products Grid -->
+  @if (!isLoading && filteredProducts.length > 0) {
+    <section class="product-grid-container">
+      @for (item of filteredProducts; track item._id) {
+        <div class="modern-product-card" [routerLink]="['/details', item._id]">
+          <!-- Card Image Header -->
+          <div class="card-header-wrapper">
+            <img [src]="item.imageCover" [alt]="item.title" class="product-image" loading="lazy" />
+            <div class="card-badges">
+              <span class="category-badge">{{ item.category.name || 'Popular' }}</span>
+            </div>
+            <button
+              class="wishlist-btn"
+              aria-label="Add to Wishlist"
+              title="Add to Wishlist"
+              (click)="$event.stopPropagation(); addProductToWishlist(item._id)"
+            >
+              <i class="far fa-heart"></i>
+            </button>
+          </div>
+
+          <!-- Card Body -->
+          <div class="product-details">
+            <h3 class="product-title" [title]="item.title">
+              {{ item.title | slice:0:45 }}{{ item.title.length > 45 ? '…' : '' }}
+            </h3>
+
+            <div class="product-meta">
+              <div class="price-container">
+                <span class="product-price">{{ item.price | currency:'EGP ' }}</span>
+              </div>
+              <div class="rating-box">
+                <i class="fas fa-star"></i>
+                <span>{{ item.ratingsAverage }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card Footer CTA -->
+          <div class="card-footer">
+            <button
+              class="cart-btn"
+              (click)="$event.stopPropagation(); addProductToCart(item._id)"
+            >
+              <i class="fas fa-cart-plus btn-icon"></i>
+              <span>Add to Cart</span>
+            </button>
+          </div>
+        </div>
+      }
+    </section>
+  }
+
+  <!-- Empty Results -->
+  @if (!isLoading && filteredProducts.length === 0) {
+    <div class="empty-search-state">
+      <div class="empty-icon-wrap">
+        <i class="fas fa-magnifying-glass"></i>
+      </div>
+      <h3>No products found</h3>
+      <p>We couldn't find anything matching your search criteria.</p>
+      <button class="reset-filter-btn" (click)="searchQuery = ''; selectedCategory = ''">
+        Reset Filters
+      </button>
+    </div>
+  }
+</div>

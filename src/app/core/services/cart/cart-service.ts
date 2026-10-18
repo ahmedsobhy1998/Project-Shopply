@@ -1,10 +1,12 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { inject, Injectable, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { BehaviorSubject, Observable, tap } from 'rxjs';
 import { environment } from '../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class CartService {
+  private readonly platformId = inject(PLATFORM_ID);
 
   // Reactive cart count
   private cartCountSubject = new BehaviorSubject<number>(0);
@@ -14,7 +16,10 @@ export class CartService {
 
   // Helper to always get fresh token
   private get token(): string | null {
-    return localStorage.getItem('token');
+    if (isPlatformBrowser(this.platformId)) {
+      return localStorage.getItem('token');
+    }
+    return null;
   }
 
   private get authHeaders(): { headers: { token: string } } | {} {

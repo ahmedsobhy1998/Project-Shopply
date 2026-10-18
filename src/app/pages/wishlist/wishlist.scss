@@ -1,112 +1,139 @@
-// Variables matching navbar and other components
-$primary-color: #3b82f6;
-$dark-bg-start: #0a0c10;
-$dark-bg-end: #0f1117;
-$text-light: #e5e7eb;
-$text-muted: #9ca3af;
-$text-darker: #cbd5e1;
-$transition-base: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
-$shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-$error-color: #ef4444;
+$primary: #3b82f6;
+$primary-hover: #2563eb;
+$card-bg: rgba(17, 22, 34, 0.75);
+$card-bg-hover: rgba(22, 28, 45, 0.95);
+$border-color: rgba(255, 255, 255, 0.08);
+$border-hover: rgba(59, 130, 246, 0.45);
+$text-light: #f8fafc;
+$text-muted: #94a3b8;
+$error: #f43f5e;
 
 :host {
   display: block;
-  min-height: 100vh;
-  background: linear-gradient(135deg, $dark-bg-start 0%, $dark-bg-end 100%);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  min-height: 85vh;
+  width: 100%;
 }
 
 .wishlist-container {
-  max-width: 1280px;
+  max-width: 1360px;
   margin: 0 auto;
-  padding: 2rem 1.5rem;
+  padding: 2.5rem 1.5rem 4rem;
 }
 
+.wishlist-wrapper {
+  width: 100%;
+}
+
+// ── Header ───────────────────────────────────────────────
 .wishlist-header {
-  margin-bottom: 2rem;
+  margin-bottom: 2.5rem;
   display: flex;
   align-items: baseline;
   justify-content: space-between;
+  border-bottom: 1px solid $border-color;
+  padding-bottom: 1.25rem;
 
   h1 {
-    font-size: 2rem;
-    font-weight: 700;
-    color: $primary-color;
-    letter-spacing: -0.5px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 2.25rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+    margin: 0;
   }
 
   .wishlist-summary {
-    color: $text-muted;
-    font-size: 1rem;
+    color: $error;
+    font-weight: 700;
+    font-size: 0.95rem;
+    background: rgba(244, 63, 94, 0.12);
+    border: 1px solid rgba(244, 63, 94, 0.3);
+    padding: 0.35rem 0.9rem;
+    border-radius: 9999px;
   }
 }
 
+// ── Loading & Error States ────────────────────────────────
 .loading-state {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
-  padding: 3rem;
+  gap: 1rem;
+  padding: 5rem 2rem;
   color: $text-muted;
+  font-size: 1.1rem;
 
   i {
-    font-size: 1.5rem;
-    color: $primary-color;
+    font-size: 2rem;
+    color: $primary;
   }
 }
 
 .api-error-message {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 1rem;
-  background: rgba($error-color, 0.1);
-  border: 1px solid rgba($error-color, 0.3);
-  border-radius: 12px;
-  color: lighten($error-color, 10%);
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: rgba(244, 63, 94, 0.1);
+  border: 1px solid rgba(244, 63, 94, 0.3);
+  border-radius: 14px;
+  color: #fda4af;
   margin-bottom: 2rem;
 
   i {
-    font-size: 1rem;
+    font-size: 1.1rem;
+    color: $error;
   }
 }
 
-// Wishlist Grid
+// ── Wishlist Grid ─────────────────────────────────────────
 .wishlist-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.75rem;
 }
 
 .wishlist-card {
-  background: rgba(15, 17, 23, 0.8);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
+  background: $card-bg;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid $border-color;
+  border-radius: 20px;
   overflow: hidden;
-  transition: $transition-base;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.3s ease;
 
   &:hover {
-    border-color: rgba($primary-color, 0.3);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    transform: translateY(-6px);
+    border-color: $border-hover;
+    background: $card-bg-hover;
+    box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.6), 0 0 20px rgba(59, 130, 246, 0.15);
+
+    .card-image img {
+      transform: scale(1.08);
+    }
   }
 
   .card-image {
-    height: 200px;
-    background: white;
+    position: relative;
+    height: 220px;
+    background: radial-gradient(circle at center, #1e2638 0%, #111624 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
     cursor: pointer;
     overflow: hidden;
 
     img {
-      width: 100%;
-      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
       object-fit: contain;
-      padding: 1rem;
-      transition: transform 0.3s ease;
-    }
-
-    &:hover img {
-      transform: scale(1.05);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     }
   }
 
@@ -114,112 +141,105 @@ $error-color: #ef4444;
     padding: 1.25rem;
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
-  }
+    flex: 1;
 
-  .product-title {
-    font-size: 1rem;
-    font-weight: 600;
-    color: $text-light;
-    line-height: 1.4;
-    // Truncate long titles
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
-  .product-price {
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: $primary-color;
-  }
-
-  .remove-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    padding: 0.6rem;
-    background: transparent;
-    border: 1px solid rgba($error-color, 0.3);
-    border-radius: 8px;
-    color: lighten($error-color, 10%);
-    font-size: 0.85rem;
-    cursor: pointer;
-    transition: $transition-base;
-    margin-top: auto;
-
-    i {
-      font-size: 0.9rem;
+    .product-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: $text-light;
+      line-height: 1.4;
+      margin: 0 0 0.75rem;
+      min-height: 2.8rem;
     }
 
-    &:hover {
-      background: rgba($error-color, 0.15);
-      border-color: $error-color;
-      color: $error-color;
-      transform: translateY(-2px);
+    .product-price {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #60a5fa;
+      margin-bottom: 1rem;
+    }
+
+    .remove-btn {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.875rem;
+      background: rgba(244, 63, 94, 0.08);
+      border: 1px solid rgba(244, 63, 94, 0.2);
+      color: #fda4af;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      i {
+        font-size: 0.85rem;
+      }
+
+      &:hover {
+        background: $error;
+        border-color: $error;
+        color: #ffffff;
+        box-shadow: 0 4px 14px rgba(244, 63, 94, 0.4);
+        transform: translateY(-1px);
+      }
     }
   }
 }
 
-// Empty State
+// ── Empty Wishlist ────────────────────────────────────────
 .empty-wishlist {
   text-align: center;
-  padding: 4rem 2rem;
-  background: rgba(15, 17, 23, 0.6);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 5rem 1.5rem;
+  background: $card-bg;
+  backdrop-filter: blur(14px);
+  border: 1px solid $border-color;
   border-radius: 24px;
+  max-width: 600px;
+  margin: 0 auto;
 
   .empty-icon {
     font-size: 3.5rem;
-    color: $text-muted;
-    margin-bottom: 1rem;
-    opacity: 0.6;
+    color: #f43f5e;
+    margin-bottom: 1.5rem;
+    filter: drop-shadow(0 0 20px rgba(244, 63, 94, 0.4));
+    animation: float 4s ease-in-out infinite;
   }
 
   h2 {
-    font-size: 1.5rem;
-    color: $text-light;
-    margin-bottom: 0.5rem;
+    font-family: 'Outfit', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 0.75rem;
   }
 
   p {
     color: $text-muted;
+    font-size: 1.05rem;
     margin-bottom: 2rem;
   }
 
   .browse-btn {
-    display: inline-block;
-    padding: 0.75rem 2rem;
-    background: $primary-color;
-    color: white;
-    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.85rem 2rem;
     border-radius: 12px;
-    font-weight: 600;
-    transition: $transition-base;
-    box-shadow: 0 4px 12px rgba($primary-color, 0.3);
+    font-weight: 700;
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    color: #ffffff;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+    transition: all 0.25s ease;
 
     &:hover {
-      background: darken($primary-color, 5%);
       transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba($primary-color, 0.4);
+      box-shadow: 0 8px 25px rgba(37, 99, 235, 0.55);
     }
-  }
-}
-
-// Responsive
-@media (max-width: 480px) {
-  .wishlist-container {
-    padding: 1.5rem 1rem;
-  }
-
-  .wishlist-header h1 {
-    font-size: 1.75rem;
-  }
-
-  .wishlist-grid {
-    grid-template-columns: 1fr;
   }
 }

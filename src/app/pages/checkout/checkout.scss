@@ -1,136 +1,157 @@
-// Variables matching the main website design (adjust colors/fonts as needed)
-$primary: #2c7da0;      // main brand color
-$primary-dark: #1f5068;
-$error: #e74c3c;
-$gray-light: #f8f9fa;
-$gray-border: #e2e8f0;
-$text-dark: #1e293b;
-$text-muted: #64748b;
-$border-radius: 16px;
-$box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.1);
+$primary: #3b82f6;
+$primary-hover: #2563eb;
+$primary-glow: rgba(59, 130, 246, 0.4);
+$card-bg: rgba(17, 22, 34, 0.85);
+$border-color: rgba(255, 255, 255, 0.08);
+$text-light: #f8fafc;
+$text-muted: #94a3b8;
+$error: #f43f5e;
+
+:host {
+  display: block;
+  min-height: 85vh;
+  width: 100%;
+}
 
 .checkout-container {
-  max-width: 800px;
-  margin: 3rem auto;
-  padding: 1rem;
-  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+  max-width: 680px;
+  margin: 2.5rem auto 4rem;
+  padding: 1rem 1.5rem;
 }
 
 .checkout-card {
-  background: white;
-  border-radius: $border-radius;
-  box-shadow: $box-shadow;
-  padding: 2rem 2rem 2.5rem;
-  transition: all 0.2s ease;
+  background: $card-bg;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid $border-color;
+  border-radius: 24px;
+  padding: 2.5rem 2.25rem;
+  box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.7);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &:hover {
+    border-color: rgba(59, 130, 246, 0.35);
+    box-shadow: 0 24px 60px -10px rgba(0, 0, 0, 0.8), 0 0 25px rgba(59, 130, 246, 0.15);
+  }
 
   @media (max-width: 640px) {
-    padding: 1.5rem;
+    padding: 1.75rem 1.25rem;
   }
 }
 
 .checkout-title {
-  font-size: 1.8rem;
-  font-weight: 600;
-  color: $text-dark;
+  font-family: 'Outfit', sans-serif;
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: #ffffff;
   margin: 0 0 0.5rem 0;
-  letter-spacing: -0.3px;
+  letter-spacing: -0.02em;
 }
 
 .checkout-subtitle {
   color: $text-muted;
   margin-bottom: 2rem;
   font-size: 0.95rem;
-  border-bottom: 1px solid $gray-border;
-  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding-bottom: 1.25rem;
 }
 
 .form-group {
-  margin-bottom: 1.6rem;
+  margin-bottom: 1.5rem;
 
   label {
     display: block;
-    font-weight: 500;
+    font-weight: 600;
     margin-bottom: 0.5rem;
-    color: $text-dark;
+    color: #e2e8f0;
     font-size: 0.9rem;
   }
 
   input,
   textarea {
     width: 100%;
-    padding: 0.8rem 1rem;
-    font-size: 1rem;
-    border: 1.5px solid $gray-border;
-    border-radius: 12px;
-    font-family: inherit;
-    transition: all 0.2s;
-    background-color: white;
-    color: $text-dark;
+    padding: 0.85rem 1.15rem;
+    font-size: 0.95rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.04);
+    color: #ffffff;
+    outline: none;
+    transition: all 0.25s ease;
+
+    &::placeholder {
+      color: #64748b;
+    }
 
     &:focus {
-      outline: none;
       border-color: $primary;
-      box-shadow: 0 0 0 3px rgba($primary, 0.2);
+      background: rgba(59, 130, 246, 0.06);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
     }
 
     &.is-invalid {
       border-color: $error;
-      background-color: #fff5f5;
+      background: rgba(244, 63, 94, 0.05);
+
+      &:focus {
+        box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.2);
+      }
     }
   }
 
   textarea {
     resize: vertical;
-    min-height: 90px;
+    min-height: 100px;
   }
 }
 
 .invalid-feedback {
-  color: $error;
+  color: #fca5a5;
   font-size: 0.8rem;
-  margin-top: 0.4rem;
+  margin-top: 0.35rem;
   display: block;
 }
 
 .btn-submit {
-  background-color: $primary;
-  color: white;
-  border: none;
   width: 100%;
   padding: 1rem;
-  font-size: 1.1rem;
-  font-weight: 600;
-  border-radius: 40px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  color: #ffffff;
+  border: none;
   cursor: pointer;
-  transition: all 0.2s;
-  margin-top: 0.8rem;
-  font-family: inherit;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  margin-top: 1rem;
 
   &:hover:not(:disabled) {
-    background-color: $primary-dark;
-    transform: translateY(-1px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(37, 99, 235, 0.55);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0) scale(0.98);
   }
 
   &:disabled {
-    background-color: #b0c4de;
+    opacity: 0.5;
     cursor: not-allowed;
-    opacity: 0.7;
   }
 }
 
 .secure-notice {
   text-align: center;
   margin-top: 2rem;
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   color: $text-muted;
-  border-top: 1px solid $gray-border;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
   padding-top: 1.5rem;
 
   span {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
   }
 }

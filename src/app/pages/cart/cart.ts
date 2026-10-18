@@ -15,7 +15,7 @@ export class Cart implements OnInit {
   private readonly _cartService = inject(CartService);
   private readonly _cdr = inject(ChangeDetectorRef);
 
-  cartDetails: ICart = {} as ICart;
+  cartDetails: ICart = { products: [], totalCartPrice: 0 } as any;
 
 
   ngOnInit(): void {

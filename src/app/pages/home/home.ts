@@ -6,14 +6,14 @@ import { ICategory } from '../../shared/interfaces/categories/icategory';
 import { CardModule } from 'primeng/card';
 import { ButtonModule } from 'primeng/button';
 import { Categories } from '../categories/categories';
-import { NavigationEnd, Router } from '@angular/router';
+import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter, Subscription, forkJoin, finalize } from 'rxjs';
 import { CartService } from '../../core/services/cart/cart-service';
 import { Products } from "../products/products";
 
 @Component({
   selector: 'app-home',
-  imports: [CardModule, ButtonModule, Categories, Products],
+  imports: [CardModule, ButtonModule, Categories, Products, RouterLink],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })

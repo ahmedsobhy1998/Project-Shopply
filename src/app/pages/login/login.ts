@@ -38,11 +38,12 @@ export class Login {
       next: (res) => {
         console.log('Login success:', res);
         if (res.message === 'success') {
-          // Store token if provided
           if (res.token) {
             localStorage.setItem('token', res.token);
           }
-          // Navigate to home page after successful login
+          if (res.user) {
+            this.authService.saveUser(res.user);
+          }
           this.router.navigate(['/home']);
         } else {
           this.apiErrorMessage = res.message || 'Unexpected response from server.';

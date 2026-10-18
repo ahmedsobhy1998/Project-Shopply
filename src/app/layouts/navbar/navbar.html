@@ -1,104 +1,113 @@
-<nav class="shopply-navbar">
+<header class="shopply-navbar">
   <div class="navbar-container">
-    <!-- Logo -->
+    <!-- Brand / Logo -->
     <div class="navbar-brand">
-      <a routerLink="/" class="logo-link">
-        <i class="fas fa-bag-shopping logo-icon"></i>
-        <span class="logo-text">Shopply</span>
+      <a routerLink="/home" class="logo-link">
+        <div class="logo-icon-box">
+          <i class="fas fa-bag-shopping logo-icon"></i>
+        </div>
+        <span class="logo-text">Shopply<span class="logo-dot">.</span></span>
       </a>
     </div>
 
-    <!-- Navigation Links – ALWAYS visible -->
-    <div class="navbar-links" [class.active]="isMenuOpen">
+    <!-- Desktop Navigation Links -->
+    <nav class="navbar-links" [class.active]="isMenuOpen">
       <ul class="nav-menu">
         <li class="nav-item">
           <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
-            class="nav-link">Home</a>
-        </li>
-        <li class="nav-item">
-          <a routerLink="/brands" routerLinkActive="active" class="nav-link">Brands</a>
-        </li>
-
-        <!-- <li class="nav-item dropdown">
-          <a href="/categories" class="nav-link dropdown-toggle">
-            Categories <i class="fas fa-chevron-down"></i>
+            class="nav-link" (click)="isMenuOpen = false">
+            <i class="fas fa-house nav-icon"></i>
+            <span>Home</span>
           </a>
-          <ul class="dropdown-menu">
-            <li><a routerLink="/category/men" routerLinkActive="active">Men's Fashion</a></li>
-            <li><a routerLink="/category/women" routerLinkActive="active">Women's Collection</a></li>
-            <li><a routerLink="/category/accessories" routerLinkActive="active">Accessories</a></li>
-            <li><a routerLink="/category/footwear" routerLinkActive="active">Footwear</a></li>
-          </ul>
-        </li> -->
-
-        <li class="nav-item">
-          <a routerLink="/about-us" routerLinkActive="active" class="nav-link">About Us</a>
         </li>
         <li class="nav-item">
-          <a routerLink="/contact-us" routerLinkActive="active" class="nav-link">Support</a>
+          <a routerLink="/products" routerLinkActive="active" class="nav-link" (click)="isMenuOpen = false">
+            <i class="fas fa-tags nav-icon"></i>
+            <span>Products</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a routerLink="/categories" routerLinkActive="active" class="nav-link" (click)="isMenuOpen = false">
+            <i class="fas fa-layer-group nav-icon"></i>
+            <span>Categories</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a routerLink="/brands" routerLinkActive="active" class="nav-link" (click)="isMenuOpen = false">
+            <i class="fas fa-crown nav-icon"></i>
+            <span>Brands</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a routerLink="/about-us" routerLinkActive="active" class="nav-link" (click)="isMenuOpen = false">
+            <i class="fas fa-circle-info nav-icon"></i>
+            <span>About</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a routerLink="/contact-us" routerLinkActive="active" class="nav-link" (click)="isMenuOpen = false">
+            <i class="fas fa-headset nav-icon"></i>
+            <span>Support</span>
+          </a>
         </li>
       </ul>
-    </div>
+    </nav>
 
-    <!-- Right Section: Dynamic based on auth state -->
-    @if (isAuthenticated$ | async) {
-    <!-- Logged In: Wishlist, Cart, Profile, Sign Out -->
-    <div class="navbar-actions">
-      <button routerLink="/wishlist" class="action-btn wishlist-btn" aria-label="Wishlist">
-        <i class="far fa-heart"></i>
-        @if ((wishlistCount$ | async); as wCount) {
-        @if (wCount > 0) {
-        <span class="badge">{{ wCount }}</span>
-        }
-        }
-      </button>
-      <button routerLink="/cart" class="action-btn cart-btn" aria-label="Cart">
-        <i class="fas fa-shopping-bag"></i>
-        @if ((cartCount$ | async); as count) {
-        @if (count > 0) {
-        <span class="badge">{{ count }}</span>
-        }
-        }
-      </button>
-      <!-- Profile Icon (could link to profile page) -->
-      <button routerLink="/user-profile" class="action-btn user-btn" aria-label="Account">
-        <i class="far fa-user"></i>
-      </button>
-      <!-- Sign Out Button -->
-      <button class="action-btn signout-btn" (click)="signOut()" aria-label="Sign Out">
-        <i class="fas fa-sign-out-alt"></i>
-      </button>
+    <!-- Right Actions -->
+    <div class="navbar-actions-wrapper">
+      @if (isAuthenticated$ | async) {
+        <!-- Logged In: Wishlist, Cart, Profile, Sign Out -->
+        <div class="navbar-actions">
+          <button routerLink="/wishlist" class="action-btn wishlist-btn" aria-label="Wishlist" title="Wishlist">
+            <i class="far fa-heart"></i>
+            @if ((wishlistCount$ | async); as wCount) {
+              @if (wCount > 0) {
+                <span class="badge badge-pulse">{{ wCount }}</span>
+              }
+            }
+          </button>
 
-      <button class="mobile-menu-btn" (click)="toggleMenu()" aria-label="Menu">
-        <span class="hamburger-line"></span>
-        <span class="hamburger-line"></span>
-        <span class="hamburger-line"></span>
-      </button>
-    </div>
-    } @else {
-    <!-- Guest: Login, Register, Mobile Menu -->
-    <ul class="auth-menu">
-      <li><a routerLink="/login" routerLinkActive="active" class="auth-link">Log in</a></li>
-      <li><a routerLink="/register" routerLinkActive="active" class="auth-link auth-link-highlight">Register</a></li>
-    </ul>
+          <button routerLink="/cart" class="action-btn cart-btn" aria-label="Cart" title="Shopping Cart">
+            <i class="fas fa-shopping-bag"></i>
+            @if ((cartCount$ | async); as count) {
+              @if (count > 0) {
+                <span class="badge badge-pulse badge-cart">{{ count }}</span>
+              }
+            }
+          </button>
 
-    <div class="navbar-actions">
-      <button class="mobile-menu-btn" (click)="toggleMenu()" aria-label="Menu">
-        <span class="hamburger-line"></span>
-        <span class="hamburger-line"></span>
-        <span class="hamburger-line"></span>
-      </button>
+          <button routerLink="/user-profile" class="action-btn user-btn" aria-label="Account" title="My Account">
+            <i class="far fa-user"></i>
+          </button>
+
+          <button class="action-btn signout-btn" (click)="signOut()" aria-label="Sign Out" title="Sign Out">
+            <i class="fas fa-arrow-right-from-bracket"></i>
+          </button>
+
+          <button class="mobile-menu-btn" [class.open]="isMenuOpen" (click)="toggleMenu()" aria-label="Toggle Menu">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </button>
+        </div>
+      } @else {
+        <!-- Guest: Login, Register, Mobile Menu -->
+        <div class="auth-menu">
+          <a routerLink="/login" routerLinkActive="active" class="auth-link login-link">Sign In</a>
+          <a routerLink="/register" routerLinkActive="active" class="auth-link register-btn">
+            <span>Get Started</span>
+            <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <button class="mobile-menu-btn" [class.open]="isMenuOpen" (click)="toggleMenu()" aria-label="Toggle Menu">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      }
     </div>
-    }
   </div>
-
-  <!-- Mobile Search Bar -->
-  <div class="mobile-search" [class.active]="isSearchOpen">
-    <input type="text" placeholder="Search products..." class="mobile-search-input">
-    <button class="mobile-search-submit">
-      <i class="fas fa-search"></i>
-    </button>
-  </div>
-</nav>
+</header>
 
 <div class="navbar-spacer"></div>

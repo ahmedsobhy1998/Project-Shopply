@@ -13,10 +13,12 @@ import { filter, Subscription, forkJoin, finalize } from 'rxjs';
 import { MessageService } from 'primeng/api';
 import { ToastModule } from 'primeng/toast';
 
+import { FormsModule } from '@angular/forms';
+
 @Component({
   selector: 'app-products',
   standalone: true,
-  imports: [CardModule, ButtonModule, CurrencyPipe, SlicePipe, RouterLink, ToastModule],
+  imports: [CardModule, ButtonModule, CurrencyPipe, SlicePipe, RouterLink, ToastModule, FormsModule],
   providers: [MessageService],
   templateUrl: './products.html',
   styleUrl: './products.scss',
@@ -26,6 +28,19 @@ export class Products implements OnInit, OnDestroy {
   categories: ICategory[] = [];
   isLoading = true;
   errorMessage: string | null = null;
+  searchQuery = '';
+  selectedCategory = '';
+
+  get filteredProducts(): IProduct[] {
+    return this.products.filter(product => {
+      const matchesSearch = !this.searchQuery.trim() || 
+        product.title.toLowerCase().includes(this.searchQuery.trim().toLowerCase());
+      const matchesCat = !this.selectedCategory || 
+        product.category?._id === this.selectedCategory ||
+        product.category?.name === this.selectedCategory;
+      return matchesSearch && matchesCat;
+    });
+  }
 
   private readonly productService = inject(ProductsService);
   private readonly categoryService = inject(CategoriesService);

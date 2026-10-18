@@ -3,7 +3,7 @@
         <!-- Header -->
         <div class="cart-header">
             <h1>Shopping Cart</h1>
-            @if (cartDetails) {
+            @if (cartDetails.products.length) {
             <p class="cart-summary">
                 {{ cartDetails.products.length }} item{{ cartDetails.products.length !== 1 ? 's' : '' }}
             </p>
@@ -14,7 +14,7 @@
         <div class="cart-content">
             <!-- Cart Items -->
             <div class="cart-items">
-                @for (item of cartDetails.products; track item.product._id) {
+                @for (item of (cartDetails.products || []); track item.product._id) {
                 <div class="cart-item">
                     <!-- Product Image -->
                     <div class="item-image">

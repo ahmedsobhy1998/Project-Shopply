@@ -1,43 +1,56 @@
-// Same variables as navbar and register
-$primary-color: #3b82f6;
-$dark-bg-start: #0a0c10;
-$dark-bg-end: #0f1117;
-$text-light: #e5e7eb;
-$text-muted: #9ca3af;
-$text-darker: #cbd5e1;
-$transition-base: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
-$shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-$error-color: #ef4444;
+$primary: #3b82f6;
+$primary-hover: #2563eb;
+$primary-glow: rgba(59, 130, 246, 0.4);
+$card-bg: rgba(17, 22, 34, 0.85);
+$border-color: rgba(255, 255, 255, 0.08);
+$text-light: #f8fafc;
+$text-muted: #94a3b8;
+$error: #f43f5e;
 
 :host {
   display: block;
-  min-height: 100vh;
-  background: linear-gradient(135deg, $dark-bg-start 0%, $dark-bg-end 100%);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  min-height: 85vh;
+  width: 100%;
 }
 
 .login-container {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 100vh;
-  padding: 2rem 1rem;
+  min-height: calc(85vh - 76px);
+  padding: 3rem 1.5rem;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
+    filter: blur(60px);
+    pointer-events: none;
+    z-index: 0;
+  }
 }
 
 .login-card {
+  position: relative;
+  z-index: 1;
   width: 100%;
-  max-width: 440px;
-  background: rgba(15, 17, 23, 0.8);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  max-width: 460px;
+  background: $card-bg;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid $border-color;
   border-radius: 24px;
-  padding: 2.5rem 2rem;
-  box-shadow: $shadow-lg;
-  transition: $transition-base;
+  padding: 2.75rem 2.25rem;
+  box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.7);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 
   &:hover {
-    border-color: rgba($primary-color, 0.3);
-    box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.5), 0 0 20px rgba($primary-color, 0.1);
+    border-color: rgba(59, 130, 246, 0.3);
+    box-shadow: 0 24px 60px -10px rgba(0, 0, 0, 0.8), 0 0 25px rgba(59, 130, 246, 0.15);
   }
 }
 
@@ -46,11 +59,12 @@ $error-color: #ef4444;
   margin-bottom: 2rem;
 
   h2 {
-    font-size: 2rem;
-    font-weight: 700;
-    color: $primary-color;
+    font-family: 'Outfit', sans-serif;
+    font-size: 2.25rem;
+    font-weight: 800;
+    color: #ffffff;
     margin-bottom: 0.5rem;
-    letter-spacing: -0.5px;
+    letter-spacing: -0.02em;
   }
 
   .subtitle {
@@ -68,13 +82,13 @@ $error-color: #ef4444;
 .form-group {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.4rem;
 }
 
 .form-label {
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: $text-darker;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #e2e8f0;
   margin-left: 0.25rem;
 }
 
@@ -95,32 +109,22 @@ $error-color: #ef4444;
   .form-input {
     width: 100%;
     padding: 0.85rem 1rem 0.85rem 2.75rem;
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(255, 255, 255, 0.04);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 12px;
-    color: $text-light;
+    border-radius: 14px;
+    color: #ffffff;
     font-size: 0.95rem;
-    font-family: inherit;
-    transition: $transition-base;
     outline: none;
+    transition: all 0.25s ease;
 
     &::placeholder {
-      color: $text-muted;
-      opacity: 0.7;
+      color: #64748b;
     }
 
     &:focus {
-      border-color: $primary-color;
-      background: rgba($primary-color, 0.05);
-      box-shadow: 0 0 0 3px rgba($primary-color, 0.15);
-    }
-
-    &.ng-invalid.ng-touched {
-      border-color: $error-color;
-
-      &:focus {
-        box-shadow: 0 0 0 3px rgba($error-color, 0.15);
-      }
+      border-color: $primary;
+      background: rgba(59, 130, 246, 0.06);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
     }
   }
 
@@ -131,82 +135,87 @@ $error-color: #ef4444;
     border: none;
     color: $text-muted;
     cursor: pointer;
-    padding: 0.25rem;
     font-size: 1rem;
-    transition: $transition-base;
+    padding: 0.25rem;
+    transition: color 0.2s ease;
 
     &:hover {
-      color: $primary-color;
+      color: #ffffff;
     }
   }
 }
 
 .error-message {
-  font-size: 0.75rem;
-  color: $error-color;
+  font-size: 0.775rem;
+  color: #fca5a5;
   margin-left: 0.5rem;
-  margin-top: 0.25rem;
 }
 
 .forgot-password-wrapper {
   display: flex;
   justify-content: flex-end;
-  margin-top: -0.5rem;
+  margin-top: -0.25rem;
 
   .forgot-password-link {
     font-size: 0.85rem;
-    color: $primary-color;
+    color: #60a5fa;
     text-decoration: none;
-    font-weight: 500;
-    transition: $transition-base;
+    font-weight: 600;
+    transition: color 0.2s ease;
 
     &:hover {
-      color: lighten($primary-color, 15%);
+      color: #93c5fd;
       text-decoration: underline;
     }
   }
+}
+
+.api-error-message {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: rgba(244, 63, 94, 0.1);
+  border: 1px solid rgba(244, 63, 94, 0.3);
+  border-radius: 12px;
+  color: #fda4af;
+  font-size: 0.85rem;
+  font-weight: 500;
 }
 
 .submit-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
+  gap: 0.6rem;
   width: 100%;
-  padding: 0.9rem 1.5rem;
-  margin-top: 0.5rem;
-  background: $primary-color;
-  color: white;
-  border: none;
-  border-radius: 12px;
+  padding: 0.9rem;
+  border-radius: 14px;
   font-size: 1rem;
-  font-weight: 600;
-  font-family: inherit;
+  font-weight: 700;
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  color: #ffffff;
+  border: none;
   cursor: pointer;
-  transition: $transition-base;
-  box-shadow: 0 4px 12px rgba($primary-color, 0.3);
+  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  margin-top: 0.5rem;
 
   i {
-    font-size: 0.9rem;
     transition: transform 0.2s ease;
   }
 
   &:hover:not(:disabled) {
-    background: darken($primary-color, 5%);
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba($primary-color, 0.4);
+    box-shadow: 0 12px 30px rgba(37, 99, 235, 0.55);
 
     i {
       transform: translateX(3px);
     }
   }
 
-  &:active:not(:disabled) {
-    transform: scale(0.98);
-  }
-
   &:disabled {
-    opacity: 0.6;
+    opacity: 0.5;
     cursor: not-allowed;
   }
 }
@@ -218,50 +227,14 @@ $error-color: #ef4444;
   font-size: 0.9rem;
 
   .register-link {
-    color: $primary-color;
+    color: #60a5fa;
     text-decoration: none;
-    font-weight: 600;
-    margin-left: 0.25rem;
-    transition: $transition-base;
+    font-weight: 700;
+    margin-left: 0.3rem;
 
     &:hover {
-      color: lighten($primary-color, 15%);
+      color: #93c5fd;
       text-decoration: underline;
     }
-  }
-}
-
-// API error message
-.api-error-message {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  background: rgba($error-color, 0.1);
-  border: 1px solid rgba($error-color, 0.3);
-  color: lighten($error-color, 10%);
-  padding: 0.75rem 1rem;
-  border-radius: 10px;
-  font-size: 0.85rem;
-  font-weight: 500;
-  text-align: center;
-
-  i {
-    font-size: 0.9rem;
-  }
-}
-
-// Responsive adjustments
-@media (max-width: 480px) {
-  .login-card {
-    padding: 2rem 1.25rem;
-  }
-
-  .card-header h2 {
-    font-size: 1.75rem;
-  }
-
-  .form-input {
-    padding: 0.75rem 1rem 0.75rem 2.5rem;
   }
 }

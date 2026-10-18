@@ -1,57 +1,382 @@
+<p-toast position="top-right" [baseZIndex]="10000" />
 
+<div class="profile-page-container">
+  <!-- Breadcrumb -->
+  <div class="breadcrumb">
+    <a routerLink="/home" class="back-link">
+      <i class="fas fa-arrow-left"></i>
+      <span>Back to Shopping</span>
+    </a>
+  </div>
 
-<div class="profile-container">
-  <div class="profile-card">
-    <div class="profile-content">
-      <!-- Avatar -->
-      <div class="avatar-section">
-        <div class="avatar">
-          <span></span>
+  <div class="profile-wrapper">
+    <!-- Main Card -->
+    <div class="profile-card">
+      <!-- Profile Header / Avatar Section -->
+      <div class="profile-header-section">
+        <div class="avatar-wrapper">
+          <div class="avatar-gradient-ring">
+            <div class="avatar-initials">
+              {{ getInitials(user?.name) }}
+            </div>
+          </div>
+          <span class="status-indicator-dot" title="Account Active"></span>
         </div>
-        <h2 class="user-name"></h2>
-        <p class="user-email"></p>
+
+        <div class="header-info">
+          <div class="name-badge-row">
+            <h1 class="user-display-name">{{ user?.name || 'Shopply Member' }}</h1>
+            <span class="role-badge">
+              <i class="fas fa-shield-check"></i>
+              {{ user?.role === 'admin' ? 'Administrator' : 'Verified Member' }}
+            </span>
+          </div>
+
+          <p class="user-email-text">
+            <i class="far fa-envelope"></i>
+            {{ user?.email || 'No email provided' }}
+          </p>
+
+          @if (user?.id || user?._id) {
+            <div class="user-id-pill" (click)="copyUserId()" title="Click to copy User ID">
+              <span class="id-label">ID:</span>
+              <span class="id-val">{{ (user?.id || user?._id) | slice:0:16 }}…</span>
+              <i class="fas" [class.fa-copy]="!copiedId" [class.fa-check]="copiedId" [class.copied]="copiedId"></i>
+              @if (copiedId) {
+                <span class="copied-tooltip">Copied!</span>
+              }
+            </div>
+          }
+        </div>
       </div>
 
-      <!-- Details -->
-      <div class="details-list">
-        <div class="detail-item">
-          <i class="fas fa-phone"></i>
-          <span></span>
-        </div>
-        <div class="detail-item">
-          <i class="fas fa-calendar-alt"></i>
-          <span>Member since </span>
-        </div>
+      <!-- Live Quick Stats Bar -->
+      <div class="profile-stats-bar">
+        <a routerLink="/allorders" class="stat-card">
+          <div class="stat-icon-wrap orders">
+            <i class="fas fa-box-open"></i>
+          </div>
+          <div class="stat-content">
+            <span class="stat-title">My Orders</span>
+            <span class="stat-subtitle">Track purchases</span>
+          </div>
+          <i class="fas fa-chevron-right arrow-icon"></i>
+        </a>
+
+        <a routerLink="/wishlist" class="stat-card">
+          <div class="stat-icon-wrap wishlist">
+            <i class="fas fa-heart"></i>
+          </div>
+          <div class="stat-content">
+            <span class="stat-title">Wishlist</span>
+            <span class="stat-subtitle">
+              @if ((wishlistCount$ | async); as wCount) {
+                {{ wCount }} saved item{{ wCount !== 1 ? 's' : '' }}
+              } @else {
+                0 saved items
+              }
+            </span>
+          </div>
+          <i class="fas fa-chevron-right arrow-icon"></i>
+        </a>
+
+        <a routerLink="/cart" class="stat-card">
+          <div class="stat-icon-wrap cart">
+            <i class="fas fa-shopping-bag"></i>
+          </div>
+          <div class="stat-content">
+            <span class="stat-title">Cart</span>
+            <span class="stat-subtitle">
+              @if ((cartCount$ | async); as cCount) {
+                {{ cCount }} item{{ cCount !== 1 ? 's' : '' }}
+              } @else {
+                0 items
+              }
+            </span>
+          </div>
+          <i class="fas fa-chevron-right arrow-icon"></i>
+        </a>
       </div>
 
-      <!-- Quick Links -->
-      <div class="quick-links">
-        <a routerLink="/allorders" class="quick-link">
-          <i class="fas fa-box"></i>
-          <span>My Orders</span>
-        </a>
-        <a routerLink="/wishlist" class="quick-link">
-          <i class="fas fa-heart"></i>
-          <span>Wishlist</span>
-        </a>
-        <a routerLink="/cart" class="quick-link">
-          <i class="fas fa-shopping-bag"></i>
-          <span>Cart</span>
-        </a>
-      </div>
-
-      <!-- Actions -->
-      <div class="actions">
-        <button class="action-btn logout-btn">
-          <i class="fas fa-sign-out-alt"></i>
-          <span>Sign Out</span>
+      <!-- Navigation Tabs (Overview / Edit Profile / Security) -->
+      <div class="profile-tabs">
+        <button
+          class="tab-btn"
+          [class.active]="!isEditing && !isChangingPassword"
+          (click)="isEditing = false; isChangingPassword = false"
+        >
+          <i class="fas fa-user"></i>
+          <span>Overview</span>
         </button>
-        <!-- Edit Profile button (disabled for now) -->
-        <button class="action-btn edit-btn" disabled title="Coming soon">
-          <i class="fas fa-pen"></i>
+
+        <button
+          class="tab-btn"
+          [class.active]="isEditing"
+          (click)="toggleEdit()"
+        >
+          <i class="fas fa-user-pen"></i>
           <span>Edit Profile</span>
         </button>
+
+        <button
+          class="tab-btn"
+          [class.active]="isChangingPassword"
+          (click)="toggleChangePassword()"
+        >
+          <i class="fas fa-lock"></i>
+          <span>Security</span>
+        </button>
       </div>
+
+      <!-- VIEW 1: Profile Overview -->
+      @if (!isEditing && !isChangingPassword) {
+        <div class="profile-tab-content overview-tab animate-fade-in">
+          <div class="details-grid">
+            <div class="detail-box">
+              <span class="box-label"><i class="fas fa-user"></i> Full Name</span>
+              <span class="box-value">{{ user?.name || 'Not provided' }}</span>
+            </div>
+
+            <div class="detail-box">
+              <span class="box-label"><i class="fas fa-envelope"></i> Email Address</span>
+              <span class="box-value">{{ user?.email || 'Not provided' }}</span>
+            </div>
+
+            <div class="detail-box">
+              <span class="box-label"><i class="fas fa-phone"></i> Phone Number</span>
+              <span class="box-value">{{ user?.phone || 'Not added yet' }}</span>
+            </div>
+
+            <div class="detail-box">
+              <span class="box-label"><i class="fas fa-circle-check"></i> Account Status</span>
+              <span class="box-value active-badge">
+                <span class="pulse-dot"></span> Active & Verified
+              </span>
+            </div>
+          </div>
+
+          <!-- Quick Action Buttons -->
+          <div class="overview-actions-row">
+            <button class="btn-action edit-profile-trigger" (click)="toggleEdit()">
+              <i class="fas fa-pen-to-square"></i>
+              <span>Edit Details</span>
+            </button>
+            <button class="btn-action password-trigger" (click)="toggleChangePassword()">
+              <i class="fas fa-key"></i>
+              <span>Change Password</span>
+            </button>
+            <button class="btn-action logout-trigger" (click)="signOut()">
+              <i class="fas fa-arrow-right-from-bracket"></i>
+              <span>Sign Out</span>
+            </button>
+          </div>
+        </div>
+      }
+
+      <!-- VIEW 2: Edit Profile Form -->
+      @if (isEditing) {
+        <div class="profile-tab-content edit-tab animate-fade-in">
+          <div class="form-header">
+            <h3>Update Your Profile</h3>
+            <p>Modify your account details below and save your changes.</p>
+          </div>
+
+          <form [formGroup]="editForm" (ngSubmit)="saveProfile()" class="profile-form">
+            <!-- Name -->
+            <div class="form-group">
+              <label for="name" class="form-label">Full Name *</label>
+              <div class="input-wrapper">
+                <i class="fas fa-user input-icon"></i>
+                <input
+                  type="text"
+                  id="name"
+                  formControlName="name"
+                  class="form-input"
+                  placeholder="Your full name"
+                />
+              </div>
+              @if (editForm.get('name')?.invalid && editForm.get('name')?.touched) {
+                <span class="error-text">Name must be at least 3 characters</span>
+              }
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+              <label for="email" class="form-label">Email Address *</label>
+              <div class="input-wrapper">
+                <i class="fas fa-envelope input-icon"></i>
+                <input
+                  type="email"
+                  id="email"
+                  formControlName="email"
+                  class="form-input"
+                  placeholder="your.email@example.com"
+                />
+              </div>
+              @if (editForm.get('email')?.invalid && editForm.get('email')?.touched) {
+                <span class="error-text">Please enter a valid email</span>
+              }
+            </div>
+
+            <!-- Phone -->
+            <div class="form-group">
+              <label for="phone" class="form-label">Phone Number *</label>
+              <div class="input-wrapper">
+                <i class="fas fa-phone input-icon"></i>
+                <input
+                  type="tel"
+                  id="phone"
+                  formControlName="phone"
+                  class="form-input"
+                  placeholder="01012345678"
+                />
+              </div>
+              @if (editForm.get('phone')?.invalid && editForm.get('phone')?.touched) {
+                <span class="error-text">Valid phone number is required (8-20 digits)</span>
+              }
+            </div>
+
+            <!-- Form Actions -->
+            <div class="form-actions-group">
+              <button
+                type="button"
+                class="btn-cancel"
+                (click)="isEditing = false"
+                [disabled]="isLoading"
+              >
+                Cancel
+              </button>
+
+              <button
+                type="submit"
+                class="btn-save glow-button"
+                [disabled]="editForm.invalid || isLoading"
+              >
+                @if (isLoading) {
+                  <i class="fas fa-spinner fa-spin"></i>
+                  <span>Saving...</span>
+                } @else {
+                  <i class="fas fa-check"></i>
+                  <span>Save Changes</span>
+                }
+              </button>
+            </div>
+          </form>
+        </div>
+      }
+
+      <!-- VIEW 3: Change Password Form -->
+      @if (isChangingPassword) {
+        <div class="profile-tab-content security-tab animate-fade-in">
+          <div class="form-header">
+            <h3>Change Password</h3>
+            <p>Ensure your account remains safe with a strong, updated password.</p>
+          </div>
+
+          <form [formGroup]="passwordForm" (ngSubmit)="changePassword()" class="profile-form">
+            <!-- Current Password -->
+            <div class="form-group">
+              <label for="currentPassword" class="form-label">Current Password *</label>
+              <div class="input-wrapper">
+                <i class="fas fa-lock input-icon"></i>
+                <input
+                  [type]="showCurrentPassword ? 'text' : 'password'"
+                  id="currentPassword"
+                  formControlName="currentPassword"
+                  class="form-input"
+                  placeholder="••••••••"
+                />
+                <button
+                  type="button"
+                  class="toggle-pass-btn"
+                  (click)="showCurrentPassword = !showCurrentPassword"
+                >
+                  <i class="fas" [class.fa-eye]="!showCurrentPassword" [class.fa-eye-slash]="showCurrentPassword"></i>
+                </button>
+              </div>
+              @if (passwordForm.get('currentPassword')?.invalid && passwordForm.get('currentPassword')?.touched) {
+                <span class="error-text">Current password is required (min 8 chars)</span>
+              }
+            </div>
+
+            <!-- New Password -->
+            <div class="form-group">
+              <label for="password" class="form-label">New Password *</label>
+              <div class="input-wrapper">
+                <i class="fas fa-key input-icon"></i>
+                <input
+                  [type]="showNewPassword ? 'text' : 'password'"
+                  id="password"
+                  formControlName="password"
+                  class="form-input"
+                  placeholder="••••••••"
+                />
+                <button
+                  type="button"
+                  class="toggle-pass-btn"
+                  (click)="showNewPassword = !showNewPassword"
+                >
+                  <i class="fas" [class.fa-eye]="!showNewPassword" [class.fa-eye-slash]="showNewPassword"></i>
+                </button>
+              </div>
+              @if (passwordForm.get('password')?.invalid && passwordForm.get('password')?.touched) {
+                <span class="error-text">New password must be at least 8 characters</span>
+              }
+            </div>
+
+            <!-- Confirm New Password -->
+            <div class="form-group">
+              <label for="rePassword" class="form-label">Confirm New Password *</label>
+              <div class="input-wrapper">
+                <i class="fas fa-check-double input-icon"></i>
+                <input
+                  [type]="showConfirmPassword ? 'text' : 'password'"
+                  id="rePassword"
+                  formControlName="rePassword"
+                  class="form-input"
+                  placeholder="••••••••"
+                />
+                <button
+                  type="button"
+                  class="toggle-pass-btn"
+                  (click)="showConfirmPassword = !showConfirmPassword"
+                >
+                  <i class="fas" [class.fa-eye]="!showConfirmPassword" [class.fa-eye-slash]="showConfirmPassword"></i>
+                </button>
+              </div>
+              @if (passwordForm.hasError('mismatch') && passwordForm.get('rePassword')?.touched) {
+                <span class="error-text">Passwords do not match</span>
+              }
+            </div>
+
+            <!-- Form Actions -->
+            <div class="form-actions-group">
+              <button
+                type="button"
+                class="btn-cancel"
+                (click)="isChangingPassword = false"
+                [disabled]="isLoading"
+              >
+                Cancel
+              </button>
+
+              <button
+                type="submit"
+                class="btn-save glow-button"
+                [disabled]="passwordForm.invalid || isLoading"
+              >
+                @if (isLoading) {
+                  <i class="fas fa-spinner fa-spin"></i>
+                  <span>Updating...</span>
+                } @else {
+                  <i class="fas fa-shield-halved"></i>
+                  <span>Update Password</span>
+                }
+              </button>
+            </div>
+          </form>
+        </div>
+      }
     </div>
   </div>
 </div>

@@ -112,9 +112,9 @@ export const routes: Routes = [
             {
                 path: 'user-profile',
                 loadComponent: () => import('./pages/user-profile/user-profile').then((m) => m.UserProfile),
+                canActivate: [authGuard],
                 title: 'Profile'
-            }
-            ,
+            },
 
             {
                 path: '**',
